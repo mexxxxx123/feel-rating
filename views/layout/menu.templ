@@ -1,0 +1,59 @@
+package layout
+
+import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
+
+templ Menu() {
+	@MenuStyle()
+	<div class="menu">
+		<div class="menu_wrapper">
+			<a href="/" class="menu__left">
+				<div class="menu__left-text">mexxxanizm</div>
+			</a>
+			<div class="menu__right">
+				@components.Search()
+				@components.Button("создать карточку")
+				@components.Button("профиль")
+			</div>
+		</div>
+	</div>
+}
+
+templ MenuStyle() {
+	<style>
+        .menu{
+            background: #202020;
+
+        }
+        .menu_wrapper{
+            max-width: 948px;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 12px;
+        }
+        .menu__left{
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            cursor:pointer ;
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+        }
+        .menu__right{
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            cursor:pointer ;
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+        }
+        .menu__profile{
+            text-decoration: none;
+            color: #e6e6e6;
+        }
+
+    </style>
+}

@@ -1,0 +1,23 @@
+package widgets
+
+import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
+
+templ CardBlock() {
+	@CardBlockStyle()
+	<div class="CardBlock">
+		@components.Card()
+		@components.Card()
+		@components.Card()
+		@components.Card()
+	</div>
+}
+
+templ CardBlockStyle() {
+	<style>
+
+.CardBlock{
+display: flex;
+flex-direction: row;
+}
+    </style>
+}

@@ -1,0 +1,14 @@
+package layout
+
+css headerClass() {
+	background: { "grey" };
+	margin: { "0" };
+	padding: { "0" };
+}
+
+templ Header() {
+	<div class={ headerClass() }>
+		@Menu()
+		{ children... }
+	</div>
+}

@@ -1,0 +1,51 @@
+package views
+
+import "github.com/mexxxxx123/fin_manager_fullstack/views/layout"
+import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
+import "github.com/mexxxxx123/fin_manager_fullstack/views/widgets"
+
+templ Main() {
+	@MainStyle()
+	@layout.Layout(layout.LayoutProps{
+		Title:           "Найди работу мечты",
+		MetaDescription: "Сайт по поиску работы мечты",
+	}) {
+		<main>
+			@layout.Header()
+			<div class="main_wrapper">
+				@components.Banner()
+				@widgets.TitleBlock()
+				@widgets.CardBlock()
+			</div>
+		</main>
+	}
+}
+
+templ MainStyle() {
+	<style>
+
+	:root{
+    	 --font-family: "Fira Sans", sans-serif;
+ 		 --color-bg-footer: #101114;
+  		 --color-headling: #e47ad5;
+		 --second-family: "Rubik", sans-serif;
+		 --max-width: 948px;
+	}
+
+	.main_wrapper{
+		max-width: var(--max-width);
+		margin: auto;
+		background: #070707;
+	}
+
+	body{
+		box-sizing: border-box;
+		margin: 0;
+		font-family: var(--font-family);
+		font-size: 12px;
+		line-height: 117%;
+		background-color: var(--color-bg-footer);
+	}
+
+	</style>
+}

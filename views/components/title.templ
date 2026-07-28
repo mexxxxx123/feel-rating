@@ -1,0 +1,19 @@
+package components
+
+templ Title(text string) {
+	@TitleStyle()
+	<h2 class="title">
+		{ text }
+	</h2>
+}
+
+templ TitleStyle() {
+	<style>
+      .title{
+        font-weight: 700;
+        font-size: 50px;
+        text-align: center;
+        color:black ;
+      }
+    </style>
+}

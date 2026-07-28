@@ -1,0 +1,91 @@
+package components
+
+templ Card() {
+	@CardStyle()
+	<div class="card">
+		<div class="card_picture">
+			<div class="card_rating">9.1</div>
+		</div>
+		<div>
+			<div class="card_header">читать достоевского ночью</div>
+			<div class="card_author">by @niemand</div>
+			<div class="card_tags">book / night / alone</div>
+			<div class="card_describe">лампа, тишина, книга как будто смотрит на тебя</div>
+			<div class="card_underline"></div>
+			<div class="card_similar">открыть / похожие</div>
+		</div>
+	</div>
+}
+
+templ CardStyle() {
+	<style>
+.card{
+    border: 1px solid #343434;
+    padding:14px ;
+    background: grey;
+}
+.card_rating{
+	font-weight: 700;
+	font-size: 12px;
+	line-height: 120%;
+	text-align: center;
+	font-style: normal;
+	background: none;
+	border: none;
+	padding: 9px 14px;
+	cursor: pointer;
+	color: #e6e6e6;
+	background: #111;
+	border: 1px solid #3c3c3c;
+  	white-space: nowrap;
+}
+.card_picture{
+background-color: burlywood;
+height: 146px;
+}
+
+.card_header{
+font-family: var(--font-family);
+font-weight: 700;
+font-size: 15px;
+line-height: 120%;
+color: #f0f0f0;
+}
+.card_author{
+font-family: var(--font-family);
+font-weight: 500;
+font-size: 12px;
+line-height: 125%;
+color: #11b8dc;
+}
+
+.card_tags{
+font-family: var(--second-family);
+font-weight: 400;
+font-size: 11px;
+line-height: 136%;
+color: #9b9b9b;
+}
+
+.card_describe{
+font-family: var(--font-family);
+font-weight: 400;
+font-size: 11px;
+line-height: 136%;
+color: #d0d0d0;
+}
+
+.card_underline{
+border: 1px solid #303030;
+width: 182px;
+height: 0px;
+}
+.card_similar{
+font-family: var(--font-family);
+font-weight: 500;
+font-size: 11px;
+line-height: 127%;
+color: #11b8dc;
+}
+    </style>
+}
