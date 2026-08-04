@@ -35,7 +35,7 @@ func Menu() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"menu\"><div class=\"menu_wrapper\"><a href=\"/\" class=\"menu__left\"><div class=\"menu__left-text\">mexxxanizm</div></a><div class=\"menu__right\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"menu\"><div class=\"menu_wrapper\"><a href=\"/\" class=\"menu__left\"><div class=\"menu__left-text\">сайт тайминг</div></a><div class=\"menu__right\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -43,15 +43,55 @@ func Menu() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = components.Button("создать карточку").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = components.Button(components.ButtonProps{
+			Text:   "создать карточку",
+			IsHref: false,
+			Href:   "nil"}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = components.Button("профиль").Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
+		email := ctx.Value("email").(string)
+		if email == "" {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<a class=\"menu__right-link\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = components.Button(components.ButtonProps{
+				Text:   "войти",
+				IsHref: true,
+				Href:   "/loginPage"}).Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</a>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		} else {
+			templ_7745c5c3_Err = components.Button(components.ButtonProps{
+				Text:   email,
+				IsHref: false,
+				Href:   "nil"}).Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, " <a hx-post=\"/logout\" hx-trigger=\"click\" hx-swap=\"innerHTML swap:1s\" class=\"menu__right-link\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = components.Button(components.ButtonProps{
+				Text:   "Выйти",
+				IsHref: false,
+				Href:   "nil"}).Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</a>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</div></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</div></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -80,7 +120,7 @@ func MenuStyle() templ.Component {
 			templ_7745c5c3_Var2 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<style>\n        .menu{\n            background: #202020;\n\n        }\n        .menu_wrapper{\n            max-width: 948px;\n            margin-left: auto;\n            margin-right: auto;\n            display: flex;\n            justify-content: space-between;\n            padding: 14px 12px;\n        }\n        .menu__left{\n            display: flex;\n            gap: 12px;\n            align-items: center;\n            cursor:pointer ;\n            text-decoration: none;\n            color: white;\n            font-size: 16px;\n        }\n        .menu__right{\n            display: flex;\n            gap: 12px;\n            align-items: center;\n            cursor:pointer ;\n            text-decoration: none;\n            color: white;\n            font-size: 16px;\n        }\n        .menu__profile{\n            text-decoration: none;\n            color: #e6e6e6;\n        }\n\n    </style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<style>\n        .menu{\n            background:var(--color-background-black) ;\n\n        }\n        .menu_wrapper{\n            max-width: 948px;\n            margin-left: auto;\n            margin-right: auto;\n            display: flex;\n            justify-content: space-between;\n            padding: 14px 12px;\n        }\n        .menu__left{\n            display: flex;\n            gap: 12px;\n            align-items: center;\n            font-weight: 700;\n            cursor:pointer ;\n            text-decoration: none;\n            font-size: 16px;\n            color: var(--color-white);\n        }\n        .menu__right{\n            display: flex;\n            gap: 12px;\n            align-items: center;\n            cursor:pointer ;\n            text-decoration: none;\n            font-size: 16px;\n        }\n        .menu__profile{\n            text-decoration: none;\n        }\n\n    </style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

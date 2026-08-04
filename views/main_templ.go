@@ -69,7 +69,7 @@ func Main() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = widgets.CardBlock().Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = widgets.CoreBlock().Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -111,7 +111,7 @@ func MainStyle() templ.Component {
 			templ_7745c5c3_Var3 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<style>\n\n\t:root{\n    \t --font-family: \"Fira Sans\", sans-serif;\n \t\t --color-bg-footer: #101114;\n  \t\t --color-headling: #e47ad5;\n\t\t --second-family: \"Rubik\", sans-serif;\n\t\t --max-width: 948px;\n\t}\n\n\t.main_wrapper{\n\t\tmax-width: var(--max-width);\n\t\tmargin: auto;\n\t\tbackground: #070707;\n\t}\n\n\tbody{\n\t\tbox-sizing: border-box;\n\t\tmargin: 0;\n\t\tfont-family: var(--font-family);\n\t\tfont-size: 12px;\n\t\tline-height: 117%;\n\t\tbackground-color: var(--color-bg-footer);\n\t}\n\n\t</style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<style>\n\n\t:root{\n    \t --font-family: \"Fira Sans\", sans-serif;\n\t\t --color-blue-accent: #11b8dc;\n\t\t --color-dark-grey: #9b9b9b;\n\t\t --color-light-grey: #d0d0d0;\n\t\t --color-background-black: #050505;\n\t\t --color-background-black2: #111;\n\t\t --color-white: #e8e8e8;\n\t\t --color-search-gray: #303030;\n\t\t --color-border-gray: #3c3c3c;\n\t\t --second-family: \"Rubik\", sans-serif;\n\t\t --max-width: 948px;\n\t}\n\n\t.main_wrapper{\n\t\tmax-width: var(--max-width);\n\t\tmargin: auto;\n\t\tbackground: var(--color-background-black);\n\t}\n\n\tbody{\n\t\tbox-sizing: border-box;\n\t\tmargin: 0;\n\t\tfont-family: var(--font-family);\n\t\tfont-size: 12px;\n\t\tline-height: 117%;\n        background-image: url(\"/public/images/абстракция.jpg\") ;\n\t}\n\n\t</style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

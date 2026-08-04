@@ -1,0 +1,40 @@
+package components
+
+type NotificationStatus string
+
+const (
+	NotificationSuccess NotificationStatus = "success"
+	NotificationFail    NotificationStatus = "fail"
+)
+
+templ Notification(message string, status NotificationStatus) {
+	@NotificationStyle()
+	<div
+		class={ "notification" ,
+        templ.KV("notification__success" ,status  == NotificationSuccess),
+        templ.KV("notification__fail" ,status  == NotificationFail) }
+	>{ message }</div>
+}
+
+templ NotificationStyle() {
+	<style>
+    .notification{
+        padding: 30px;
+        color: white;
+        font-size: 16px;
+        white-space: pre-line;
+    }
+
+    .notification__fail{
+        background-color: #8a05059f;
+    }
+
+    .notification__success{
+        background-color: #309689;
+    }
+    .htmx-swapping  .notification{
+        opacity: 0;
+        transition: 0.15s ease-out;
+    }
+</style>
+}

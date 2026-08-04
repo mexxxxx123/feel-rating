@@ -7,12 +7,40 @@ templ Menu() {
 	<div class="menu">
 		<div class="menu_wrapper">
 			<a href="/" class="menu__left">
-				<div class="menu__left-text">mexxxanizm</div>
+				<div class="menu__left-text">сайт тайминг</div>
 			</a>
 			<div class="menu__right">
 				@components.Search()
-				@components.Button("создать карточку")
-				@components.Button("профиль")
+				@components.Button(components.ButtonProps{
+					Text:   "создать карточку",
+					IsHref: false,
+					Href:   "nil"})
+				{{ email := ctx.Value("email").(string) }}
+				if email == "" {
+					<a class="menu__right-link">
+						@components.Button(components.ButtonProps{
+							Text:   "войти",
+							IsHref: true,
+							Href:   "/loginPage"})
+					</a>
+				} else {
+					@components.Button(components.ButtonProps{
+						Text:   email,
+						IsHref: false,
+						Href:   "nil"})
+					<a
+						hx-post="/logout"
+						hx-trigger="click"
+						hx-swap="innerHTML swap:1s"
+						class="menu__right-link"
+					>
+						@components.Button(components.ButtonProps{
+							Text:   "Выйти",
+							IsHref: false,
+							Href:   "nil"})
+					</a>
+				}
+				// @components.Button("Зарегистрироваться")
 			</div>
 		</div>
 	</div>
@@ -21,7 +49,7 @@ templ Menu() {
 templ MenuStyle() {
 	<style>
         .menu{
-            background: #202020;
+            background:var(--color-background-black) ;
 
         }
         .menu_wrapper{
@@ -36,10 +64,11 @@ templ MenuStyle() {
             display: flex;
             gap: 12px;
             align-items: center;
+            font-weight: 700;
             cursor:pointer ;
             text-decoration: none;
-            color: white;
             font-size: 16px;
+            color: var(--color-white);
         }
         .menu__right{
             display: flex;
@@ -47,12 +76,10 @@ templ MenuStyle() {
             align-items: center;
             cursor:pointer ;
             text-decoration: none;
-            color: white;
             font-size: 16px;
         }
         .menu__profile{
             text-decoration: none;
-            color: #e6e6e6;
         }
 
     </style>

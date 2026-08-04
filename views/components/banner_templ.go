@@ -62,7 +62,7 @@ func BannerStyle() templ.Component {
 			templ_7745c5c3_Var2 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n      .banner{\n        background-image: ;\n        background-color: gray;\n        max-width: var(--max-width);\n        margin: auto;\n        height: 158px;\n      }\n\n    </style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n      .banner{\n        background-color: gray;\n        background-image: url(\"/public/images/абстракция2.jpg\") ;\n        max-width: var(--max-width);\n        margin: auto;\n        height: 158px;\n      }\n\n    </style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

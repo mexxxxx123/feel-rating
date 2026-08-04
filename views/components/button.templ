@@ -1,8 +1,26 @@
 package components
 
-templ Button(text string) {
+type ButtonProps struct {
+	Text   string
+	IsHref bool
+	Href   string
+	Type   string
+}
+
+func buttonType(buttonType string) string {
+	if buttonType == "" {
+		return "button"
+	}
+	return buttonType
+}
+
+templ Button(props ButtonProps) {
 	@ButtonStyle()
-	<button class="button">{ text }</button>
+	if props.IsHref == true {
+		<a href={ props.Href } class="button">{ props.Text }</a>
+	} else {
+		<button type={ buttonType(props.Type) } class="button">{ props.Text }</button>
+	}
 }
 
 templ ButtonStyle() {
@@ -18,7 +36,7 @@ templ ButtonStyle() {
 	border: none;
 	padding: 9px 14px;
 	cursor: pointer;
-	color: #e6e6e6;
+	color: var(--color-white) ;
 	background: #111;
 	border: 1px solid #3c3c3c;
   	white-space: nowrap;

@@ -35,15 +35,21 @@ func TitleBlock() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"TitleBlock\"><a class=\"TitleBlock_top_headling\">old internet activity catalog</a><h1 class=\"TitleBloackMainHeader\">Каталог человеческих действий,<br>привычек и ритуаловов</h1><a class=\"TitleBlock_bottom_headling\">Оценивай то, что делаешь. Сохраняй карточки с фото, тегами и короткой заметкой.<br>Находи похожие действия других людей.</a><div class=\"TitleBlock_TopButtonsCards\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"TitleBlock\"><a class=\"TitleBlock_top_headling\">тайминг тайминг тайминг</a><h1 class=\"TitleBloackMainHeader\">Тайминг, тайминг,<br>тайминг, тайминг, тайминг</h1><a class=\"TitleBlock_bottom_headling\">Тайминг, тайминг тайминг, тайминг, тайминг<br>Тайминг, тайминг тайминг, тайминг, тайминг</a><div class=\"TitleBlock_TopButtonsCards\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = components.Button("создать карточку").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = components.Button(components.ButtonProps{
+			Text:   "создать карточку",
+			IsHref: false,
+			Href:   "nil"}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = components.Button("случайная карточка").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = components.Button(components.ButtonProps{
+			Text:   "случайная карточка",
+			IsHref: false,
+			Href:   "nil"}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -51,15 +57,24 @@ func TitleBlock() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = components.Button("недавние").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = components.Button(components.ButtonProps{
+			Text:   "новые",
+			IsHref: false,
+			Href:   "nil"}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = components.Button("популярныe").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = components.Button(components.ButtonProps{
+			Text:   "популярные",
+			IsHref: false,
+			Href:   "nil"}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = components.Button("странные").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = components.Button(components.ButtonProps{
+			Text:   "странные",
+			IsHref: false,
+			Href:   "nil"}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -92,7 +107,7 @@ func titleBlockStyle() templ.Component {
 			templ_7745c5c3_Var2 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<style>\n\n\t .TitleBloackMainHeader{\n\t\tcolor: #EEEEEE;\n\t\t font-family: var(--third-family);\n\t\tfont-weight: 900;\n\t\tfont-size: 30px;\n\t\tline-height: 117%;\n\t\tcolor: #eee;\n\t\tmargin-bottom: 11px;\n\t }\n\n    .TitleBlock_sorting{\n\t\tfont-family: var(--font-family);\n\t\tfont-weight: 500;\n\t\tfont-size: 11px;\n\t\tline-height: 127%;\n\t\tcolor: #11b8dc;\n    }\n\n\t.TitleBlock_TopButtonsCards{\n\t\tdisplay: flex;\n\t\tflex-direction: row;\n\t\tgap:31px ;\n\t\tmargin-top: 12px;\n\t\tmargin-bottom: 42px;\n\t}\n\n\t.TitleBlock_BottomButtonsCards{\n\t\tdisplay: flex;\n\t\tflex-direction: row;\n\t\tgap:12px ;\n\t\tmargin-bottom: 24px;\n\t}\n\n    .TitleBlock_ChoiseCardsBlock{\n\t\tdisplay: flex;\n\t\tflex-direction: row;\n\t\tjustify-content: space-between;\n\t\talign-items: center;\n\t}\n\n\n\n    .TitleBlock_top_headling{\n\t\tfont-family: var(--second-family);\n\t\tfont-size: 11px;\n\t\tline-height: 127%;\n\t\tcolor: #11b8dc;\n    }\n\n    .TitleBlock_bottom_headling{\n\t\tfont-family: var(--font-family);\n\t\tfont-size: 13px;\n\t\tline-height: 146%;\n\t\tcolor: #bdbdbd;\n\t\tmargin-bottom: 12px;\n     }\n\n      .TitleBlock{\n\t\tpadding: 19px 33px;\n      }\n\n    </style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<style>\n\n\t .TitleBloackMainHeader{\n\t\tcolor: var(--color-white);\n\t\t font-family: var(--third-family);\n\t\tfont-weight: 900;\n\t\tfont-size: 30px;\n\t\tline-height: 117%;\n\t\tmargin-bottom: 11px;\n\t }\n\n    .TitleBlock_sorting{\n\t\tfont-family: var(--font-family);\n\t\tfont-weight: 500;\n\t\tfont-size: 11px;\n\t\tline-height: 127%;\n\t\tcolor: var(--color-blue-accent);\n    }\n\n\t.TitleBlock_TopButtonsCards{\n\t\tdisplay: flex;\n\t\tflex-direction: row;\n\t\tgap:31px ;\n\t\tmargin-top: 12px;\n\t\tmargin-bottom: 42px;\n\t}\n\n\t.TitleBlock_BottomButtonsCards{\n\t\tdisplay: flex;\n\t\tflex-direction: row;\n\t\tgap:12px ;\n\t\tmargin-bottom: 24px;\n\t}\n\n    .TitleBlock_ChoiseCardsBlock{\n\t\tdisplay: flex;\n\t\tflex-direction: row;\n\t\tjustify-content: space-between;\n\t\talign-items: center;\n\t}\n\n\n    .TitleBlock_top_headling{\n\t\tfont-family: var(--second-family);\n\t\tfont-size: 11px;\n\t\tline-height: 127%;\n\t\tcolor: var(--color-blue-accent);\n    }\n\n    .TitleBlock_bottom_headling{\n\t\tfont-family: var(--font-family);\n\t\tfont-size: 13px;\n\t\tline-height: 146%;\n\t\tcolor: var(--color-dark-grey);\n\t\tmargin-bottom: 12px;\n     }\n\n      .TitleBlock{\n\t\tpadding: 19px 33px;\n      }\n\n    </style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

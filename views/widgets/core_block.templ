@@ -1,0 +1,34 @@
+package widgets
+
+import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
+
+templ CoreBlock() {
+	@CoreBlockStyle()
+	<div class="CoreBlock">
+		<div class="CardBlock">
+			@components.Card()
+			@components.Card()
+			@components.Card()
+			@components.Card()
+			@components.Card()
+			@components.Card()
+			@components.Card()
+			@components.Card()
+			@components.Card()
+		</div>
+		<div class="DailyBlock"></div>
+	</div>
+}
+
+templ CoreBlockStyle() {
+	<style>
+
+.CardBlock{
+padding-left: 19px ;
+padding-right: 19px ;
+display: grid;
+gap: 14px;
+grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+    </style>
+}

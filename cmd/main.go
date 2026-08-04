@@ -13,19 +13,31 @@ import (
 
 func main() {
 
+	// Конфиги
 	config.Init()
 	logConfig := config.NewLogConfig()
 	dbConfig := config.NewDataBaseConfig()
+
+	// Логгер
 	logger := logger.NewLogger(logConfig)
+
+	// Создание приложения
 	app := fiber.New()
+	app.Static("/public", "./public")
 	app.Use(fiberzerolog.New(fiberzerolog.Config{
 		Logger: logger,
 	}))
 
+	// Создание сессий
 	store := session.New()
+
+	// Создание пула соединений с базой данных
 	dbpool := database.CreateDbPool(dbConfig, logger)
+
+	// Создание репозитория
 	repo := home.NewRepository(dbpool, logger)
 
+	// Создание handler
 	home.NewHomeHandler(app, logger, repo, store)
 
 	app.Listen(":3001")

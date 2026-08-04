@@ -1,0 +1,72 @@
+package widgets
+
+import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
+
+templ LoginForm() {
+	@LoginFormStyle()
+	<div class="LoginForm_wrapper" hx-ext="response-targets">
+		<div id="login-result"></div>
+		<form
+			class="LoginForm"
+			action="/login"
+			method="post"
+			hx-post="/login"
+			hx-trigger="submit"
+			hx-target="#login-result"
+			hx-target-error="#login-result"
+			hx-swap="innerHTML swap:1s"
+			hx-on--after-request="if(event.detail.successful) this.reset()"
+		>
+			<div class="LoginInput">
+				@components.Input(components.InputData{
+					Name:        "LoginEmail",
+					Placeholder: "Email"})
+			</div>
+			<div class="LoginInput">
+				@components.Input(components.InputData{
+					Name:        "LoginPassword",
+					Placeholder: "Пароль",
+					Type:        "password",
+				})
+			</div>
+			<div class="LoginFormButton">
+				@components.Button(components.ButtonProps{
+					Text:   "войти на сайт",
+					IsHref: false,
+					Href:   "nil",
+					Type:   "submit"})
+			</div>
+		</form>
+	</div>
+}
+
+templ LoginFormStyle() {
+	<style>
+        .LoginInput{
+            width: 100%;
+        }
+        .LoginForm{
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 435px;
+            width: 100%;
+            align-items: center;
+			justify-content: center;
+        }
+        .LoginFormButton{
+            width: 50%;
+
+        }
+		.LoginForm_wrapper{
+			width: 100%;
+            margin-top: 35px;
+			display: flex;
+			justify-content: center;
+			flex-direction: column;
+			gap: 30px;
+			align-items: center;
+		}
+
+    </style>
+}

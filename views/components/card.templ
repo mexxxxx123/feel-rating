@@ -6,11 +6,17 @@ templ Card() {
 		<div class="card_picture">
 			<div class="card_rating">9.1</div>
 		</div>
-		<div>
-			<div class="card_header">читать достоевского ночью</div>
-			<div class="card_author">by @niemand</div>
-			<div class="card_tags">book / night / alone</div>
-			<div class="card_describe">лампа, тишина, книга как будто смотрит на тебя</div>
+		<div class="card_body">
+			<div class="card_header">тайминг</div>
+			// <div class="card_header">читать достоевского ночью</div>
+			// <div class="card_author">by @niemand</div>
+			// <div class="card_tags">book / night / alone</div>
+			// <div class="card_describe">лампа, тишина, книга как будто смотрит на тебя</div>
+			// <div class="card_underline"></div>
+			// <div class="card_similar">открыть / похожие</div>
+			<div class="card_author">тайминг</div>
+			<div class="card_tags">тайминг / тайминг / тайминг</div>
+			<div class="card_describe">тайминг таймминг тайминг</div>
 			<div class="card_underline"></div>
 			<div class="card_similar">открыть / похожие</div>
 		</div>
@@ -20,43 +26,58 @@ templ Card() {
 templ CardStyle() {
 	<style>
 .card{
-    border: 1px solid #343434;
+    border: 1px solid var(--color-border-gray);
     padding:14px ;
-    background: grey;
+    background: var(--color-background-black2);
+
 }
+
 .card_rating{
+    margin-top: 10px;
+    margin-left: 10px;
 	font-weight: 700;
-	font-size: 12px;
-	line-height: 120%;
+	font-size: 18px;
+	line-height: 100%;
 	text-align: center;
-	font-style: normal;
-	background: none;
-	border: none;
-	padding: 9px 14px;
-	cursor: pointer;
-	color: #e6e6e6;
+	padding: 8px 12px;
+	color: var(--color-white) ;
 	background: #111;
 	border: 1px solid #3c3c3c;
   	white-space: nowrap;
+    display:inline-block;
 }
 .card_picture{
 background-color: burlywood;
 height: 146px;
+margin-top: -14px;
+margin-right: -14px;
+margin-left: -14px;
 }
+
+.card_body{
+    display: flex;
+    flex-direction: column;
+
+
 
 .card_header{
 font-family: var(--font-family);
 font-weight: 700;
 font-size: 15px;
 line-height: 120%;
-color: #f0f0f0;
+color: var(--color-white);
+margin-top: 14px;
+margin-bottom: 3px;
 }
+
+
 .card_author{
 font-family: var(--font-family);
 font-weight: 500;
 font-size: 12px;
 line-height: 125%;
-color: #11b8dc;
+color: var(--color-blue-accent);
+margin-bottom: 3px;
 }
 
 .card_tags{
@@ -64,7 +85,8 @@ font-family: var(--second-family);
 font-weight: 400;
 font-size: 11px;
 line-height: 136%;
-color: #9b9b9b;
+color: var(--color-dark-grey);
+margin-bottom:13px ;
 }
 
 .card_describe{
@@ -72,20 +94,24 @@ font-family: var(--font-family);
 font-weight: 400;
 font-size: 11px;
 line-height: 136%;
-color: #d0d0d0;
+color: var(--color-light-grey);
+margin-bottom:22px ;
 }
 
 .card_underline{
 border: 1px solid #303030;
 width: 182px;
 height: 0px;
+margin-bottom: 10px;
 }
+
+
 .card_similar{
 font-family: var(--font-family);
 font-weight: 500;
 font-size: 11px;
 line-height: 127%;
-color: #11b8dc;
+color: var(--color-blue-accent);
 }
     </style>
 }

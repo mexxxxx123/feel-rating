@@ -15,7 +15,7 @@ templ Main() {
 			<div class="main_wrapper">
 				@components.Banner()
 				@widgets.TitleBlock()
-				@widgets.CardBlock()
+				@widgets.CoreBlock()
 			</div>
 		</main>
 	}
@@ -26,8 +26,14 @@ templ MainStyle() {
 
 	:root{
     	 --font-family: "Fira Sans", sans-serif;
- 		 --color-bg-footer: #101114;
-  		 --color-headling: #e47ad5;
+		 --color-blue-accent: #11b8dc;
+		 --color-dark-grey: #9b9b9b;
+		 --color-light-grey: #d0d0d0;
+		 --color-background-black: #050505;
+		 --color-background-black2: #111;
+		 --color-white: #e8e8e8;
+		 --color-search-gray: #303030;
+		 --color-border-gray: #3c3c3c;
 		 --second-family: "Rubik", sans-serif;
 		 --max-width: 948px;
 	}
@@ -35,7 +41,7 @@ templ MainStyle() {
 	.main_wrapper{
 		max-width: var(--max-width);
 		margin: auto;
-		background: #070707;
+		background: var(--color-background-black);
 	}
 
 	body{
@@ -44,7 +50,7 @@ templ MainStyle() {
 		font-family: var(--font-family);
 		font-size: 12px;
 		line-height: 117%;
-		background-color: var(--color-bg-footer);
+        background-image: url("/public/images/абстракция.jpg") ;
 	}
 
 	</style>
