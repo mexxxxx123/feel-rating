@@ -1,0 +1,51 @@
+package views
+
+import "github.com/mexxxxx123/fin_manager_fullstack/views/layout"
+import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
+import "github.com/mexxxxx123/fin_manager_fullstack/views/widgets"
+
+templ Register() {
+	@RegisterStyle()
+	@layout.Layout(layout.LayoutProps{
+		Title:           "Регистрация на сайт",
+		MetaDescription: "Страница регистрации на сайте вакансий",
+	}) {
+		<main>
+			@layout.Header() {
+				<div class="RegisterPage">
+					@components.Title("Регистрация на сайте")
+					@components.SubTitle("Создайте свою учётную запись")
+					@widgets.RegisterForm()
+				</div>
+			}
+		</main>
+	}
+}
+
+templ RegisterStyle() {
+	<style>
+	:root{
+    	 --font-family: "Fira Sans", sans-serif;
+		 --color-blue-accent: #11b8dc;
+		 --color-dark-grey: #9b9b9b;
+		 --color-light-grey: #d0d0d0;
+		 --color-background-black: #050505;
+		 --color-background-black2: #111;
+		 --color-white: #e8e8e8;
+		 --color-search-gray: #303030;
+		 --color-border-gray: #3c3c3c;
+		 --second-family: "Rubik", sans-serif;
+		 --max-width: 948px;
+	}
+
+	.LoginPage{
+		display: flex;
+		flex-direction: column;
+		align-items: center ;
+	}
+	body{
+		box-sizing: border-box;
+		background: #222222;
+	}
+	</style>
+}

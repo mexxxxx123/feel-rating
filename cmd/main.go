@@ -5,8 +5,10 @@ import (
 
 	"github.com/gofiber/contrib/fiberzerolog"
 	"github.com/gofiber/fiber/v2"
-	"github.com/mexxxxx123/fin_manager_fullstack/config"
+	"github.com/mexxxxx123/fin_manager_fullstack/configs"
+	"github.com/mexxxxx123/fin_manager_fullstack/internal/auth"
 	"github.com/mexxxxx123/fin_manager_fullstack/internal/home"
+	"github.com/mexxxxx123/fin_manager_fullstack/internal/user"
 	"github.com/mexxxxx123/fin_manager_fullstack/pkg/database"
 	"github.com/mexxxxx123/fin_manager_fullstack/pkg/logger"
 )
@@ -14,12 +16,13 @@ import (
 func main() {
 
 	// Конфиги
-	config.Init()
-	logConfig := config.NewLogConfig()
-	dbConfig := config.NewDataBaseConfig()
+	// config.Init()
+	// logConfig := config.NewLogConfig()
+	// dbConfig := config.NewDataBaseConfig()
+	cfg := configs.LoadConfig()
 
 	// Логгер
-	logger := logger.NewLogger(logConfig)
+	logger := logger.NewLogger(&cfg.Log)
 
 	// Создание приложения
 	app := fiber.New()
@@ -31,14 +34,19 @@ func main() {
 	// Создание сессий
 	store := session.New()
 
-	// Создание пула соединений с базой данных
-	dbpool := database.CreateDbPool(dbConfig, logger)
+	// Создание датабазы
+	db := database.NewDb(cfg)
 
 	// Создание репозитория
-	repo := home.NewRepository(dbpool, logger)
+	// HomeRepo := home.NewHomeRepository(db, logger)
+	UserRepo := user.NewUserRepository(db)
+
+	// Создание сервиса
+	authService := auth.NewAuthService(UserRepo)
 
 	// Создание handler
-	home.NewHomeHandler(app, logger, repo, store)
+	home.NewHomeHandler(app, logger, store)
+	auth.NewAuthHandler(app, logger, authService, store)
 
 	app.Listen(":3001")
 }

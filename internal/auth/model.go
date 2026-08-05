@@ -1,4 +1,4 @@
-package home
+package auth
 
 type SessionInfo struct {
 	Email    string

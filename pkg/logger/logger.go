@@ -3,11 +3,11 @@ package logger
 import (
 	"os"
 
-	"github.com/mexxxxx123/fin_manager_fullstack/config"
+	"github.com/mexxxxx123/fin_manager_fullstack/configs"
 	"github.com/rs/zerolog"
 )
 
-func NewLogger(conf *config.LogConfig) *zerolog.Logger {
+func NewLogger(conf *configs.LogConfig) *zerolog.Logger {
 	zerolog.SetGlobalLevel(zerolog.Level(conf.Level))
 	var logger zerolog.Logger
 	if conf.Format == "json" {

@@ -1,0 +1,29 @@
+
+name: fin-manager-fullstack
+
+services:
+  postgres:
+    container_name: fin_manager_postgres
+    image: postgres:16.4
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: my_pass
+      POSTGRES_DB: fin_manager
+      PGDATA: /data/postgres
+    volumes:
+      - ./postgres-data:/data/postgres
+    ports:
+      - "5543:5432"
+    restart: unless-stopped
+
+
+  app:
+    container_name: fin_manager_app
+    image: go-app
+    environment:
+      LOG_LEVEL: 0
+      LOG_FORMAT: "console"
+      DATABASE_URL: "postgres://postgres:my_pass@postgres:5432/fin_manager?sslmode=disable"
+    ports:
+
+      - "3011:3001"

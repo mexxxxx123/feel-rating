@@ -1,0 +1,72 @@
+package widgets
+
+import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
+
+templ RegisterForm() {
+	@RegisterFormStyle()
+	<div class="RegisterForm_wrapper" hx-ext="response-targets">
+		<div id="register-result"></div>
+		<form
+			class="RegisterForm"
+			action="/register"
+			method="post"
+			hx-post="/register"
+			hx-trigger="submit"
+			hx-target="#register-result"
+			hx-target-error="#register-result"
+			hx-swap="innerHTML swap:1s"
+			hx-on--after-request="if(event.detail.successful) this.reset()"
+		>
+			<div class="RegisterInput">
+				@components.Input(components.InputData{
+					Name:        "RegisterEmail",
+					Placeholder: "Email"})
+			</div>
+			<div class="RegisterInput">
+				@components.Input(components.InputData{
+					Name:        "RegisterPassword",
+					Placeholder: "Пароль",
+					Type:        "password",
+				})
+			</div>
+			<div class="RegisterFormButton">
+				@components.Button(components.ButtonProps{
+					Text:   "зарегистрироваться",
+					IsHref: false,
+					Href:   "nil",
+					Type:   "submit"})
+			</div>
+		</form>
+	</div>
+}
+
+templ RegisterFormStyle() {
+	<style>
+        .RegisterInput{
+            width: 100%;
+        }
+        .RegisterForm{
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 435px;
+            width: 100%;
+            align-items: center;
+			justify-content: center;
+        }
+        .RegisterFormButton{
+            width: 50%;
+
+        }
+		.RegisterForm_wrapper{
+			width: 100%;
+            margin-top: 35px;
+			display: flex;
+			justify-content: center;
+			flex-direction: column;
+			gap: 30px;
+			align-items: center;
+		}
+
+    </style>
+}

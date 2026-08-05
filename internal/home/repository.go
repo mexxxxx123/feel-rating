@@ -1,20 +1,19 @@
 package home
 
 import (
-	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/mexxxxx123/fin_manager_fullstack/pkg/database"
 	"github.com/rs/zerolog"
 )
 
-type Repository struct {
-	DbPool *pgxpool.Pool
-	Logger *zerolog.Logger
+type HomeRepository struct {
+	Database *database.Db
+	Logger   *zerolog.Logger
 }
 
-func NewRepository(dbpool *pgxpool.Pool, logger *zerolog.Logger) *Repository {
-	repo := Repository{
-		DbPool: dbpool,
-
-		Logger: logger,
+func NewHomeRepository(database *database.Db, logger *zerolog.Logger) *HomeRepository {
+	repo := HomeRepository{
+		Database: database,
+		Logger:   logger,
 	}
 	return &repo
 }
