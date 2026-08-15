@@ -15,12 +15,8 @@ func LoadConfig() *Config {
 	}
 	return &Config{
 		Db: DatabaseConfig{
-			Url: getEnvString("DATABASE_URL", ""),
 			Dsn: getEnvString("DSN", ""),
 		},
-		// Auth: AuthConfig{
-		// 	Secret: os.Getenv("SECRET"),
-		// },
 		Log: LogConfig{Level: getEnvInt("LOG_LEVEL", 0),
 			Format: getEnvString("LOG_FORMAT", "json"),
 		},
@@ -33,32 +29,14 @@ type Config struct {
 	Log LogConfig
 }
 
-// type AuthConfig struct {
-// 	Secret string
-// }
-
 type DatabaseConfig struct {
-	Url string
 	Dsn string
 }
-
-// func NewDataBaseConfig() *DatabaseConfig {
-// 	return &DatabaseConfig{
-// 		Url: getEnvString("DATABASE_URL", ""),
-// 	}
-// }
 
 type LogConfig struct {
 	Level  int
 	Format string
 }
-
-// func NewLogConfig() *LogConfig {
-// 	return &LogConfig{
-// 		Level:  getEnvInt("LOG_LEVEL", 0),
-// 		Format: getEnvString("LOG_FORMAT", "json"),
-// 	}
-// }
 
 func getEnvString(key string, def string) string {
 	url := os.Getenv(key)

@@ -15,8 +15,8 @@ templ Menu() {
 					Text:   "создать карточку",
 					IsHref: false,
 					Href:   "nil"})
-				{{ email := ctx.Value("email").(string) }}
-				if email == "" {
+				{{ email, ok := ctx.Value("email").(string) }}
+				if !ok || email == "" {
 					<a class="menu__right-link">
 						@components.Button(components.ButtonProps{
 							Text:   "войти",
@@ -40,7 +40,6 @@ templ Menu() {
 							Href:   "nil"})
 					</a>
 				}
-				// @components.Button("Зарегистрироваться")
 			</div>
 		</div>
 	</div>

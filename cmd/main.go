@@ -16,9 +16,6 @@ import (
 func main() {
 
 	// Конфиги
-	// config.Init()
-	// logConfig := config.NewLogConfig()
-	// dbConfig := config.NewDataBaseConfig()
 	cfg := configs.LoadConfig()
 
 	// Логгер
@@ -38,15 +35,28 @@ func main() {
 	db := database.NewDb(cfg)
 
 	// Создание репозитория
-	// HomeRepo := home.NewHomeRepository(db, logger)
 	UserRepo := user.NewUserRepository(db)
 
 	// Создание сервиса
 	authService := auth.NewAuthService(UserRepo)
 
-	// Создание handler
-	home.NewHomeHandler(app, logger, store)
-	auth.NewAuthHandler(app, logger, authService, store)
+	// Создание middleware
+	authMiddleware := auth.NewAuthMiddleware(store, UserRepo)
 
-	app.Listen(":3001")
+	// Создание handler
+	homeHandler := home.NewHomeHandler(app)
+	auth.NewAuthHandler(auth.AuthHandlerDeps{
+		Router:  app,
+		Logger:  logger,
+		Service: authService,
+		Store:   store,
+	})
+
+	homeHandler.RegisterRoutes(app, authMiddleware.RequireAuth)
+
+	logger.Info().Msg("Server is running on port 3001")
+	err := app.Listen(":3001")
+	if err != nil {
+		logger.Error().Err(err).Msg("Failed to start server")
+	}
 }

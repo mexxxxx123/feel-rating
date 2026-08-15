@@ -1,6 +1,8 @@
 package user
 
-import "github.com/mexxxxx123/fin_manager_fullstack/pkg/database"
+import (
+	"github.com/mexxxxx123/fin_manager_fullstack/pkg/database"
+)
 
 type UserRepository struct {
 	Database *database.Db
@@ -18,6 +20,15 @@ func (repo *UserRepository) Create(user *User) (*User, error) {
 		return nil, result.Error
 	}
 	return user, nil
+}
+
+func (repo *UserRepository) FindByID(id uint) (*User, error) {
+	var user User
+	result := repo.Database.First(&user, id)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+	return &user, nil
 }
 
 func (repo *UserRepository) FindByEmail(email string) (*User, error) {

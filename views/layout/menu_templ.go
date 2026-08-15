@@ -50,8 +50,8 @@ func Menu() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		email := ctx.Value("email").(string)
-		if email == "" {
+		email, ok := ctx.Value("email").(string)
+		if !ok || email == "" {
 			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<a class=\"menu__right-link\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

@@ -16,5 +16,11 @@ func main() {
 		panic(err)
 	}
 	db, err := gorm.Open(postgres.Open(os.Getenv("DSN")), &gorm.Config{})
-	db.AutoMigrate(&user.User{})
+	if err != nil {
+		panic(err)
+	}
+	err = db.AutoMigrate(&user.User{})
+	if err != nil {
+		panic(err)
+	}
 }

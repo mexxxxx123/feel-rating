@@ -15,43 +15,35 @@ import (
 )
 
 type AuthHandler struct {
-	router  fiber.Router
-	logger  *zerolog.Logger
-	service *AuthService
-	store   *session.Store
+	Router  fiber.Router
+	Logger  *zerolog.Logger
+	Service *AuthService
+	Store   *session.Store
 }
 
-func NewAuthHandler(router fiber.Router, logger *zerolog.Logger,
-	service *AuthService,
-	store *session.Store) {
+type AuthHandlerDeps struct {
+	Router  fiber.Router
+	Logger  *zerolog.Logger
+	Service *AuthService
+	Store   *session.Store
+}
+
+func NewAuthHandler(deps AuthHandlerDeps) {
 	h := &AuthHandler{
-		router:  router,
-		logger:  logger,
-		service: service,
-		store:   store,
+		Router:  deps.Router,
+		Logger:  deps.Logger,
+		Service: deps.Service,
+		Store:   deps.Store,
 	}
 
-	router.Get("/loginPage", h.loginPage)
-	router.Get("/registerPage", h.RegisterPage)
-	router.Post("/register", h.Register)
-	router.Post("/login", h.login)
-	router.Post("/logout", h.logout)
+	deps.Router.Get("/loginPage", h.loginPage)
+	deps.Router.Get("/registerPage", h.RegisterPage)
+	deps.Router.Post("/register", h.Register)
+	deps.Router.Post("/login", h.login)
+	deps.Router.Post("/logout", h.logout)
 }
 
 func (h *AuthHandler) RegisterPage(c *fiber.Ctx) error {
-	// Get the session from the store
-	sses, err := h.store.Get(c)
-	if err != nil {
-		panic(err)
-	}
-	userEmail := ""
-	if email, ok := sses.Get("email").(string); ok {
-		userEmail = email
-	}
-	// Добавляем email в контекст Fiber,
-	// чтобы его можно было использовать в шаблонах
-	c.Locals("email", userEmail)
-
 	//Рендерим компонент
 	component := views.Register()
 	return tadapter.Render(c, component, http.StatusOK)
@@ -63,7 +55,6 @@ func (h *AuthHandler) Register(c *fiber.Ctx) error {
 		Email:    c.FormValue("RegisterEmail"),
 		Password: c.FormValue("RegisterPassword"),
 	}
-	h.logger.Println("Register form data:", form.Email, form.Password)
 	errors := validate.Validate(
 		&validators.EmailIsPresent{
 			Name:    "RegisterEmail",
@@ -83,7 +74,7 @@ func (h *AuthHandler) Register(c *fiber.Ctx) error {
 	if len(errors.Errors) > 0 {
 		for key, value := range errors.Errors {
 			for value1 := range value {
-				h.logger.Error().Msg(errors.Errors[key][value1])
+				h.Logger.Error().Msg(errors.Errors[key][value1])
 			}
 		}
 		component = components.Notification("Введены некорректные данные", components.NotificationFail)
@@ -91,56 +82,33 @@ func (h *AuthHandler) Register(c *fiber.Ctx) error {
 	}
 
 	// Регистируем пользователя через сервис
-	err := h.service.RegisterUser(form.Email, form.Password)
+	// добавить норм обработку ошибок , чтобы выводить сообщение юзеру
+	user, err := h.Service.RegisterUser(form.Email, form.Password)
 	if err != nil {
-		h.logger.Error().Msg(err.Error())
+		h.Logger.Error().Msg(err.Error())
 		component = components.Notification("Ошибка регистрации", components.NotificationFail)
 		return tadapter.Render(c, component, http.StatusInternalServerError)
 	}
 
 	// получаем сессию и сохраняем в ней email и пароль
-	sess, err := h.store.Get(c)
+	sess, err := h.Store.Get(c)
 	if err != nil {
 		panic(err)
 	}
-	sess.Set("email", form.Email)
-	sess.Set("password", form.Password)
+	sess.Set("userID", user.ID)
 
-	// Логируем email и пароль для отладки
-	if name, ok := sess.Get("password").(string); ok {
-		h.logger.Info().Msg(name)
-	}
-	if name, ok := sess.Get("email").(string); ok {
-		h.logger.Info().Msg(name)
-	}
+	h.Logger.Info().Msgf("User registered: %v", user.ID)
 
 	// Сохраняем сессию и проверяем email и пароль
 	if err := sess.Save(); err != nil {
 		panic(err)
 	}
-	// if form.Email == "a@a.ru" && form.Password == "1" {
-	// 	c.Response().Header.Add("Hx-Redirect", "/")
-	// 	return c.Redirect("/", http.StatusOK)
-	// }
 
 	c.Response().Header.Add("Hx-Redirect", "/")
 	return c.Redirect("/", http.StatusOK)
 }
 
 func (h *AuthHandler) loginPage(c *fiber.Ctx) error {
-
-	// Get the session from the store
-	sses, err := h.store.Get(c)
-	if err != nil {
-		panic(err)
-	}
-	userEmail := ""
-	if email, ok := sses.Get("email").(string); ok {
-		userEmail = email
-	}
-	// Добавляем email в контекст Fiber,
-	// чтобы его можно было использовать в шаблонах
-	c.Locals("email", userEmail)
 
 	//Рендерим компонент
 	component := views.Login()
@@ -173,37 +141,36 @@ func (h *AuthHandler) login(c *fiber.Ctx) error {
 	if len(errors.Errors) > 0 {
 		for key, value := range errors.Errors {
 			for value1 := range value {
-				h.logger.Error().Msg(errors.Errors[key][value1])
+				h.Logger.Error().Msg(errors.Errors[key][value1])
 			}
 		}
 		component = components.Notification("Введены некорректные данные", components.NotificationFail)
 		return tadapter.Render(c, component, http.StatusBadRequest)
 	}
 
-	user, err := h.service.LoginUser(form.Email, form.Password)
+	user, err := h.Service.LoginUser(form.Email, form.Password)
 	if err != nil {
-		h.logger.Error().Msg(err.Error())
+		h.Logger.Error().Msg(err.Error())
 		component = components.Notification("Ошибка входа", components.NotificationFail)
 		return tadapter.Render(c, component, http.StatusInternalServerError)
 	}
-	h.logger.Info().Msgf("User logged in: %v", user)
+	h.Logger.Info().Msgf("User logged in: %v", user.ID)
 
 	// получаем сессию и сохраняем в ней email и пароль
-	sess, err := h.store.Get(c)
+	sess, err := h.Store.Get(c)
 	if err != nil {
 		panic(err)
 	}
-	sess.Set("email", form.Email)
-	sess.Set("password", form.Password)
+	// sess.Set("email", form.Email)
+	sess.Set("userID", user.ID)
 
-	// Логируем email и пароль для отладки
-	if name, ok := sess.Get("password").(string); ok {
-		h.logger.Info().Msg(name)
-	}
-	if name, ok := sess.Get("email").(string); ok {
-		h.logger.Info().Msg(name)
-	}
+	// Логируем userID для отладки
+	userID, ok := sess.Get("userID").(uint)
+	if !ok {
+		h.Logger.Error().Msg("ошибка получения userID из сессии при логине")
 
+	}
+	h.Logger.Info().Msgf("User ID: %d", userID)
 	// Сохраняем сессию и проверяем email и пароль
 	if err := sess.Save(); err != nil {
 		panic(err)
@@ -214,13 +181,12 @@ func (h *AuthHandler) login(c *fiber.Ctx) error {
 }
 
 func (h *AuthHandler) logout(c *fiber.Ctx) error {
-	//получаем сессию и удаляем из нее email и пароль
-	sess, err := h.store.Get(c)
+	//получаем сессию и удаляем из нее userID
+	sess, err := h.Store.Get(c)
 	if err != nil {
 		panic(err)
 	}
-	sess.Delete("email")
-	sess.Delete("password")
+	sess.Delete("userID")
 
 	//сохраняем сессию и перенаправляем пользователя на страницу входа
 	if err := sess.Save(); err != nil {

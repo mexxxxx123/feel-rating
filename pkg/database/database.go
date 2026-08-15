@@ -1,11 +1,7 @@
 package database
 
 import (
-	"context"
-
-	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/mexxxxx123/fin_manager_fullstack/configs"
-	"github.com/rs/zerolog"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 )
@@ -21,14 +17,4 @@ func NewDb(conf *configs.Config) *Db {
 		panic(err)
 	}
 	return &Db{db}
-}
-
-func CreateDbPool(config *configs.DatabaseConfig, logger *zerolog.Logger) *pgxpool.Pool {
-	dbpool, err := pgxpool.New(context.Background(), config.Url)
-	if err != nil {
-		logger.Error().Msg("Не удалось подключиться к базе данных")
-		panic(err)
-	}
-	logger.Info().Msg("Подключились к базе данных")
-	return dbpool
 }
