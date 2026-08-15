@@ -8,14 +8,25 @@ templ Register() {
 	@RegisterStyle()
 	@layout.Layout(layout.LayoutProps{
 		Title:           "Регистрация на сайт",
-		MetaDescription: "Страница регистрации на сайте вакансий",
+		MetaDescription: "Регистрация в каталоге действий и ритуалов",
 	}) {
 		<main>
 			@layout.Header() {
-				<div class="RegisterPage">
-					@components.Title("Регистрация на сайте")
-					@components.SubTitle("Создайте свою учётную запись")
+				<div class="auth-page">
+					<div class="auth-page__intro">
+						@components.Title("Регистрация")
+						@components.SubTitle("Создайте учётную запись для своих карточек")
+					</div>
 					@widgets.RegisterForm()
+					<div class="auth-page__switch">
+						<span>Уже есть аккаунт?</span>
+						@components.Button(components.ButtonProps{
+							Text:   "Войти",
+							IsHref: true,
+							Href:   "/loginPage",
+							Type:   "button",
+						})
+					</div>
 				</div>
 			}
 		</main>
@@ -38,14 +49,50 @@ templ RegisterStyle() {
 		 --max-width: 948px;
 	}
 
-	.LoginPage{
+	.auth-page{
+		font-family: var(--font-family);
+		box-sizing: border-box;
+		width: min(100%, 460px);
+		min-height: calc(100vh - 57px);
+		margin: 0 auto;
+		padding: 64px 20px 48px;
 		display: flex;
 		flex-direction: column;
-		align-items: center ;
+		align-items: stretch;
+		justify-content: center;
+		background: rgba(17, 17, 17, 0.94);
+	}
+	.auth-page__intro{
+		margin-bottom: 28px;
+	}
+	.auth-page__switch{
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-top: 18px;
+		color: var(--color-dark-grey);
+		font-size: 13px;
 	}
 	body{
 		box-sizing: border-box;
-		background: #222222;
+		background-color: #222222;
+		background-image: url("/public/images/абстракция.jpg");
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: cover;
+		background-attachment: fixed;
+		margin: 0;
+	}
+	@media (max-width: 560px){
+		.auth-page{
+			min-height: auto;
+			padding-top: 42px;
+		}
+		.auth-page__switch{
+			align-items: flex-start;
+			flex-direction: column;
+		}
 	}
 	</style>
 }

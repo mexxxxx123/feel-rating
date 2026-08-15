@@ -35,7 +35,7 @@ func Menu() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"menu\"><div class=\"menu_wrapper\"><a href=\"/\" class=\"menu__left\"><div class=\"menu__left-text\">сайт тайминг</div></a><div class=\"menu__right\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"menu\"><div class=\"menu_wrapper\"><a href=\"/\" class=\"menu__left\"><div class=\"menu__left-text\">logg</div></a><div class=\"menu__right\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -120,7 +120,7 @@ func MenuStyle() templ.Component {
 			templ_7745c5c3_Var2 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<style>\n        .menu{\n            background:var(--color-background-black) ;\n\n        }\n        .menu_wrapper{\n            max-width: 948px;\n            margin-left: auto;\n            margin-right: auto;\n            display: flex;\n            justify-content: space-between;\n            padding: 14px 12px;\n        }\n        .menu__left{\n            display: flex;\n            gap: 12px;\n            align-items: center;\n            font-weight: 700;\n            cursor:pointer ;\n            text-decoration: none;\n            font-size: 16px;\n            color: var(--color-white);\n        }\n        .menu__right{\n            display: flex;\n            gap: 12px;\n            align-items: center;\n            cursor:pointer ;\n            text-decoration: none;\n            font-size: 16px;\n        }\n        .menu__profile{\n            text-decoration: none;\n        }\n\n    </style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<style>\n        .menu{\n            background:var(--color-background-black) ;\n\t\t\tfont-family: var(--font-family);\n        }\n        .menu_wrapper{\n            max-width: 948px;\n            margin-left: auto;\n            margin-right: auto;\n            display: flex;\n            justify-content: space-between;\n            padding: 14px 12px;\n\t\t\tgap: 12px;\n        }\n        .menu__left{\n            display: flex;\n            gap: 12px;\n            align-items: center;\n            font-weight: 700;\n            cursor:pointer ;\n            text-decoration: none;\n            font-size: 16px;\n            color: var(--color-white);\n\t\t\ttransition: color 150ms ease;\n        }\n        .menu__left:hover{\n\t\t\tcolor: var(--color-blue-accent);\n        }\n\t\t.menu_left-text{\n\t\t\tfont-size: 20px;\n            font-weight: 700;\n\t\t}\n        .menu__right{\n            display: flex;\n            gap: 12px;\n            align-items: center;\n\t\t\tjustify-content: flex-end;\n\t\t\tflex-wrap: wrap;\n            cursor:pointer ;\n            text-decoration: none;\n            font-size: 16px;\n        }\n        .menu__profile{\n            text-decoration: none;\n        }\n\n\t\t@media (max-width: 560px){\n\t\t\t.menu_wrapper{\n\t\t\t\talign-items: flex-start;\n\t\t\t\tflex-direction: column;\n\t\t\t}\n\t\t\t.menu__right{\n\t\t\t\twidth: 100%;\n\t\t\t\tjustify-content: flex-start;\n\t\t\t}\n\t\t}\n\n    </style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

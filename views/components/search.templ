@@ -10,17 +10,34 @@ templ SearchStyle() {
 	<style>
 
 .search{
+	box-sizing: border-box;
     font-weight: 400;
     font-size: 13px;
     line-height: 123%;
     color: #9a9a9a;
 	font-style: normal;
 	background: none;
-	padding: 9px ;
-	cursor: pointer;
+	padding: 9px 10px;
     background: #303030;
     border: 1px solid #4a4a4a;
-	width: 100%;
+	width: 160px;
+	transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.search:hover{
+	border-color: #666;
+}
+
+.search:focus{
+	border-color: var(--color-blue-accent);
+	background: #383838;
+	outline: none;
+}
+
+@media (max-width: 560px){
+	.search{
+		width: 100%;
+	}
 }
     </style>
 }

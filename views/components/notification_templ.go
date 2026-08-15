@@ -102,7 +102,7 @@ func NotificationStyle() templ.Component {
 			templ_7745c5c3_Var5 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<style>\n    .notification{\n        padding: 30px;\n        color: white;\n        font-size: 16px;\n        white-space: pre-line;\n    }\n\n    .notification__fail{\n        background-color: #8a05059f;\n    }\n\n    .notification__success{\n        background-color: #309689;\n    }\n    .htmx-swapping  .notification{\n        opacity: 0;\n        transition: 0.15s ease-out;\n    }\n</style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<style>\n    .notification{\n        padding: 12px 14px;\n        color: var(--color-white);\n        font-size: 13px;\n\t\tline-height: 1.4;\n        white-space: pre-line;\n\t\tborder: 1px solid transparent;\n\t\tanimation: notification-in 160ms ease-out;\n    }\n\n    .notification__fail{\n        background-color: #8a05059f;\n\t\tborder-color: #b64343;\n    }\n\n    .notification__success{\n        background-color: #309689;\n\t\tborder-color: #44b7a8;\n    }\n    .htmx-swapping  .notification{\n        opacity: 0;\n        transition: 0.15s ease-out;\n    }\n\t@keyframes notification-in{\n\t\tfrom{\n\t\t\topacity: 0;\n\t\t\ttransform: translateY(-4px);\n\t\t}\n\t\tto{\n\t\t\topacity: 1;\n\t\t\ttransform: translateY(0);\n\t\t}\n\t}\n\t@media (prefers-reduced-motion: reduce){\n\t\t.notification{\n\t\t\tanimation: none;\n\t\t}\n\t}\n</style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

@@ -35,7 +35,7 @@ func TitleBlock() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"TitleBlock\"><a class=\"TitleBlock_top_headling\">тайминг тайминг тайминг</a><h1 class=\"TitleBloackMainHeader\">Тайминг, тайминг,<br>тайминг, тайминг, тайминг</h1><a class=\"TitleBlock_bottom_headling\">Тайминг, тайминг тайминг, тайминг, тайминг<br>Тайминг, тайминг тайминг, тайминг, тайминг</a><div class=\"TitleBlock_TopButtonsCards\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"TitleBlock\"><a class=\"TitleBlock_top_headling\">old internet activity catalog</a><h1 class=\"TitleBloackMainHeader\">Каталог человеческих действий,<br>привычек и ритуаловов</h1><a class=\"TitleBlock_bottom_headling\">Оценивай то, что делаешь. Сохраняй карточки с фото, тегами и короткой заметкой.<br>Находи похожие действия других людей.</a><div class=\"TitleBlock_TopButtonsCards\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

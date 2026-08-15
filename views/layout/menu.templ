@@ -7,7 +7,7 @@ templ Menu() {
 	<div class="menu">
 		<div class="menu_wrapper">
 			<a href="/" class="menu__left">
-				<div class="menu__left-text">сайт тайминг</div>
+				<div class="menu__left-text">logg</div>
 			</a>
 			<div class="menu__right">
 				@components.Search()
@@ -49,7 +49,7 @@ templ MenuStyle() {
 	<style>
         .menu{
             background:var(--color-background-black) ;
-
+			font-family: var(--font-family);
         }
         .menu_wrapper{
             max-width: 948px;
@@ -58,6 +58,7 @@ templ MenuStyle() {
             display: flex;
             justify-content: space-between;
             padding: 14px 12px;
+			gap: 12px;
         }
         .menu__left{
             display: flex;
@@ -68,11 +69,21 @@ templ MenuStyle() {
             text-decoration: none;
             font-size: 16px;
             color: var(--color-white);
+			transition: color 150ms ease;
         }
+        .menu__left:hover{
+			color: var(--color-blue-accent);
+        }
+		.menu_left-text{
+			font-size: 20px;
+            font-weight: 700;
+		}
         .menu__right{
             display: flex;
             gap: 12px;
             align-items: center;
+			justify-content: flex-end;
+			flex-wrap: wrap;
             cursor:pointer ;
             text-decoration: none;
             font-size: 16px;
@@ -80,6 +91,17 @@ templ MenuStyle() {
         .menu__profile{
             text-decoration: none;
         }
+
+		@media (max-width: 560px){
+			.menu_wrapper{
+				align-items: flex-start;
+				flex-direction: column;
+			}
+			.menu__right{
+				width: 100%;
+				justify-content: flex-start;
+			}
+		}
 
     </style>
 }

@@ -6,24 +6,54 @@ type InputData struct {
 	Type        string
 }
 
+func inputType(value string) string {
+	if value == "" {
+		return "text"
+	}
+	return value
+}
+
 templ Input(props InputData) {
 	@InputStyle()
-	<input class="input" name={ props.Name } placeholder={ props.Placeholder } type={ props.Type }/>
+	<input class="input" name={ props.Name } placeholder={ props.Placeholder } type={ inputType(props.Type) }/>
 }
 
 templ InputStyle() {
 	<style>
 
 .input{
+	box-sizing: border-box;
 	font-weight: 400;
-	font-size: 16px;
+	font-size: 15px;
 	width: 100%;
-	border: none;
-    border-radius: 20px;
-	height: 80px;
-	padding: 20px ;
-	color: #808080;
-	background: #fff;
-    }
+	border: 1px solid var(--color-border-gray);
+    border-radius: 4px;
+	height: 48px;
+	padding: 0 14px;
+	color: var(--color-white);
+	background: #171717;
+	transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input::placeholder{
+	color: #8f8f8f;
+}
+
+.input:hover{
+	border-color: #666;
+}
+
+.input:focus{
+	border-color: var(--color-blue-accent);
+	background: #1a1a1a;
+	box-shadow: 0 0 0 3px rgba(17, 184, 220, 0.14);
+	outline: none;
+}
+
+@media (prefers-reduced-motion: reduce){
+	.input{
+		transition: none;
+	}
+}
     </style>
 }

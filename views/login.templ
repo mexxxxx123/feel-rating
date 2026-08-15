@@ -8,20 +8,25 @@ templ Login() {
 	@LoginStyle()
 	@layout.Layout(layout.LayoutProps{
 		Title:           "Войти на сайт",
-		MetaDescription: "Страница входа на сайт вакансий",
+		MetaDescription: "Вход в каталог действий и ритуалов",
 	}) {
 		<main>
 			@layout.Header() {
-				<div class="LoginPage">
-					@components.Title("Войти на сайт")
-					@components.SubTitle("Войдите под своей учётной записью")
+				<div class="auth-page">
+					<div class="auth-page__intro">
+						@components.Title("Войти")
+						@components.SubTitle("Продолжите собирать свой каталог действий")
+					</div>
 					@widgets.LoginForm()
-					@components.Button(components.ButtonProps{
-						Text:   "Зарегистрироваться",
-						IsHref: true,
-						Href:   "/registerPage",
-						Type:   "button",
-					})
+					<div class="auth-page__switch">
+						<span>Впервые здесь?</span>
+						@components.Button(components.ButtonProps{
+							Text:   "Зарегистрироваться",
+							IsHref: true,
+							Href:   "/registerPage",
+							Type:   "button",
+						})
+					</div>
 				</div>
 			}
 		</main>
@@ -44,14 +49,50 @@ templ LoginStyle() {
 		 --max-width: 948px;
 	}
 
-	.LoginPage{
+	.auth-page{
+		font-family: var(--font-family);
+		box-sizing: border-box;
+		width: min(100%, 460px);
+		min-height: calc(100vh - 57px);
+		margin: 0 auto;
+		padding: 64px 20px 48px;
 		display: flex;
 		flex-direction: column;
-		align-items: center ;
+		align-items: stretch;
+		justify-content: center;
+		background: rgba(17, 17, 17, 0.94);
+	}
+	.auth-page__intro{
+		margin-bottom: 28px;
+	}
+	.auth-page__switch{
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-top: 18px;
+		color: var(--color-dark-grey);
+		font-size: 13px;
 	}
 	body{
 		box-sizing: border-box;
-		background: #222222;
+		background-color: #222222;
+		background-image: url("/public/images/абстракция.jpg");
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: cover;
+		background-attachment: fixed;
+		margin: 0;
+	}
+	@media (max-width: 560px){
+		.auth-page{
+			min-height: auto;
+			padding-top: 42px;
+		}
+		.auth-page__switch{
+			align-items: flex-start;
+			flex-direction: column;
+		}
 	}
 	</style>
 }

@@ -62,7 +62,7 @@ func SearchStyle() templ.Component {
 			templ_7745c5c3_Var2 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n\n.search{\n    font-weight: 400;\n    font-size: 13px;\n    line-height: 123%;\n    color: #9a9a9a;\n\tfont-style: normal;\n\tbackground: none;\n\tpadding: 9px ;\n\tcursor: pointer;\n    background: #303030;\n    border: 1px solid #4a4a4a;\n\twidth: 100%;\n}\n    </style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n\n.search{\n\tbox-sizing: border-box;\n    font-weight: 400;\n    font-size: 13px;\n    line-height: 123%;\n    color: #9a9a9a;\n\tfont-style: normal;\n\tbackground: none;\n\tpadding: 9px 10px;\n    background: #303030;\n    border: 1px solid #4a4a4a;\n\twidth: 160px;\n\ttransition: border-color 150ms ease, background-color 150ms ease;\n}\n\n.search:hover{\n\tborder-color: #666;\n}\n\n.search:focus{\n\tborder-color: var(--color-blue-accent);\n\tbackground: #383838;\n\toutline: none;\n}\n\n@media (max-width: 560px){\n\t.search{\n\t\twidth: 100%;\n\t}\n}\n    </style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

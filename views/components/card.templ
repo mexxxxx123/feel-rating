@@ -7,16 +7,10 @@ templ Card() {
 			<div class="card_rating">9.1</div>
 		</div>
 		<div class="card_body">
-			<div class="card_header">тайминг</div>
-			// <div class="card_header">читать достоевского ночью</div>
-			// <div class="card_author">by @niemand</div>
-			// <div class="card_tags">book / night / alone</div>
-			// <div class="card_describe">лампа, тишина, книга как будто смотрит на тебя</div>
-			// <div class="card_underline"></div>
-			// <div class="card_similar">открыть / похожие</div>
-			<div class="card_author">тайминг</div>
-			<div class="card_tags">тайминг / тайминг / тайминг</div>
-			<div class="card_describe">тайминг таймминг тайминг</div>
+			<div class="card_header">читать достоевского ночью</div>
+			<div class="card_author">by @niemand</div>
+			<div class="card_tags">book / night / alone</div>
+			<div class="card_describe">лампа, тишина, книга как будто смотрит на тебя</div>
 			<div class="card_underline"></div>
 			<div class="card_similar">открыть / похожие</div>
 		</div>
@@ -29,7 +23,13 @@ templ CardStyle() {
     border: 1px solid var(--color-border-gray);
     padding:14px ;
     background: var(--color-background-black2);
+	transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;
+}
 
+.card:hover{
+	border-color: #5d5d5d;
+	background: #151515;
+	transform: translateY(-2px);
 }
 
 .card_rating{
@@ -47,17 +47,17 @@ templ CardStyle() {
     display:inline-block;
 }
 .card_picture{
-background-color: burlywood;
-height: 146px;
-margin-top: -14px;
-margin-right: -14px;
-margin-left: -14px;
+	background-color: burlywood;
+	height: 146px;
+	margin-top: -14px;
+	margin-right: -14px;
+	margin-left: -14px;
 }
 
 .card_body{
     display: flex;
     flex-direction: column;
-
+}
 
 
 .card_header{
@@ -112,6 +112,12 @@ font-weight: 500;
 font-size: 11px;
 line-height: 127%;
 color: var(--color-blue-accent);
+}
+
+@media (prefers-reduced-motion: reduce){
+	.card{
+		transition: none;
+	}
 }
     </style>
 }

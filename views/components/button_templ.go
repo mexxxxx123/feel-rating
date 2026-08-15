@@ -135,7 +135,7 @@ func ButtonStyle() templ.Component {
 			templ_7745c5c3_Var6 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<style>\n\n.button{\n\tfont-weight: 700;\n\tfont-size: 12px;\n\tline-height: 120%;\n\ttext-align: center;\n\tfont-style: normal;\n\tbackground: none;\n\tborder: none;\n\tpadding: 9px 14px;\n\tcursor: pointer;\n\tcolor: var(--color-white) ;\n\tbackground: #111;\n\tborder: 1px solid #3c3c3c;\n  \twhite-space: nowrap;\n}\n    </style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<style>\n\n.button{\n\tdisplay: inline-flex;\n\talign-items: center;\n\tjustify-content: center;\n\tfont-weight: 700;\n\tfont-size: 12px;\n\tline-height: 120%;\n\ttext-align: center;\n\tpadding: 9px 14px;\n\tcursor: pointer;\n\tcolor: var(--color-white);\n\tbackground: #111;\n\tborder: 1px solid #3c3c3c;\n\twhite-space: nowrap;\n\ttext-decoration: none;\n\ttransition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 150ms ease;\n}\n\n.button:hover{\n\tborder-color: var(--color-blue-accent);\n\tbackground: #171717;\n\tcolor: #fff;\n\ttransform: translateY(-1px);\n}\n\n.button:active{\n\ttransform: translateY(0);\n}\n\n.button:focus-visible{\n\toutline: 2px solid var(--color-blue-accent);\n\toutline-offset: 2px;\n}\n\n@media (prefers-reduced-motion: reduce){\n\t.button{\n\t\ttransition: none;\n\t}\n}\n    </style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

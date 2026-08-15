@@ -75,7 +75,7 @@ func TitleStyle() templ.Component {
 			templ_7745c5c3_Var3 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<style>\n      .title{\n        font-weight: 700;\n        font-size: 50px;\n        text-align: center;\n        color:black ;\n      }\n    </style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<style>\n      .title{\n        font-weight: 700;\n\t\tfont-size: 30px;\n\t\tline-height: 1.15;\n\t\tletter-spacing: 0;\n\t\ttext-align: center;\n\t\tcolor: var(--color-white);\n\t\tmargin: 0;\n      }\n    </style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

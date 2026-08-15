@@ -65,19 +65,27 @@ func Login() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"LoginPage\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"auth-page\"><div class=\"auth-page__intro\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = components.Title("Войти на сайт").Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = components.Title("Войти").Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = components.SubTitle("Войдите под своей учётной записью").Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = components.SubTitle("Продолжите собирать свой каталог действий").Render(ctx, templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				templ_7745c5c3_Err = widgets.LoginForm().Render(ctx, templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<div class=\"auth-page__switch\"><span>Впервые здесь?</span>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -90,7 +98,7 @@ func Login() templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -100,7 +108,7 @@ func Login() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</main>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</main>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -108,7 +116,7 @@ func Login() templ.Component {
 		})
 		templ_7745c5c3_Err = layout.Layout(layout.LayoutProps{
 			Title:           "Войти на сайт",
-			MetaDescription: "Страница входа на сайт вакансий",
+			MetaDescription: "Вход в каталог действий и ритуалов",
 		}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
@@ -138,7 +146,7 @@ func LoginStyle() templ.Component {
 			templ_7745c5c3_Var4 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<style>\n\t:root{\n    \t --font-family: \"Fira Sans\", sans-serif;\n\t\t --color-blue-accent: #11b8dc;\n\t\t --color-dark-grey: #9b9b9b;\n\t\t --color-light-grey: #d0d0d0;\n\t\t --color-background-black: #050505;\n\t\t --color-background-black2: #111;\n\t\t --color-white: #e8e8e8;\n\t\t --color-search-gray: #303030;\n\t\t --color-border-gray: #3c3c3c;\n\t\t --second-family: \"Rubik\", sans-serif;\n\t\t --max-width: 948px;\n\t}\n\n\t.LoginPage{\n\t\tdisplay: flex;\n\t\tflex-direction: column;\n\t\talign-items: center ;\n\t}\n\tbody{\n\t\tbox-sizing: border-box;\n\t\tbackground: #222222;\n\t}\n\t</style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<style>\n\t:root{\n    \t --font-family: \"Fira Sans\", sans-serif;\n\t\t --color-blue-accent: #11b8dc;\n\t\t --color-dark-grey: #9b9b9b;\n\t\t --color-light-grey: #d0d0d0;\n\t\t --color-background-black: #050505;\n\t\t --color-background-black2: #111;\n\t\t --color-white: #e8e8e8;\n\t\t --color-search-gray: #303030;\n\t\t --color-border-gray: #3c3c3c;\n\t\t --second-family: \"Rubik\", sans-serif;\n\t\t --max-width: 948px;\n\t}\n\n\t.auth-page{\n\t\tfont-family: var(--font-family);\n\t\tbox-sizing: border-box;\n\t\twidth: min(100%, 460px);\n\t\tmin-height: calc(100vh - 57px);\n\t\tmargin: 0 auto;\n\t\tpadding: 64px 20px 48px;\n\t\tdisplay: flex;\n\t\tflex-direction: column;\n\t\talign-items: stretch;\n\t\tjustify-content: center;\n\t\tbackground: rgba(17, 17, 17, 0.94);\n\t}\n\t.auth-page__intro{\n\t\tmargin-bottom: 28px;\n\t}\n\t.auth-page__switch{\n\t\tdisplay: flex;\n\t\talign-items: center;\n\t\tjustify-content: space-between;\n\t\tgap: 12px;\n\t\tmargin-top: 18px;\n\t\tcolor: var(--color-dark-grey);\n\t\tfont-size: 13px;\n\t}\n\tbody{\n\t\tbox-sizing: border-box;\n\t\tbackground-color: #222222;\n\t\tbackground-image: url(\"/public/images/абстракция.jpg\");\n\t\tbackground-position: center;\n\t\tbackground-repeat: no-repeat;\n\t\tbackground-size: cover;\n\t\tbackground-attachment: fixed;\n\t\tmargin: 0;\n\t}\n\t@media (max-width: 560px){\n\t\t.auth-page{\n\t\t\tmin-height: auto;\n\t\t\tpadding-top: 42px;\n\t\t}\n\t\t.auth-page__switch{\n\t\t\talign-items: flex-start;\n\t\t\tflex-direction: column;\n\t\t}\n\t}\n\t</style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

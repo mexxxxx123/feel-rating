@@ -41,7 +41,8 @@ func RegisterForm() templ.Component {
 		}
 		templ_7745c5c3_Err = components.Input(components.InputData{
 			Name:        "RegisterEmail",
-			Placeholder: "Email"}).Render(ctx, templ_7745c5c3_Buffer)
+			Placeholder: "Email",
+			Type:        "email"}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -98,7 +99,7 @@ func RegisterFormStyle() templ.Component {
 			templ_7745c5c3_Var2 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<style>\n        .RegisterInput{\n            width: 100%;\n        }\n        .RegisterForm{\n            display: flex;\n            flex-direction: column;\n            gap: 30px;\n            max-width: 435px;\n            width: 100%;\n            align-items: center;\n\t\t\tjustify-content: center;\n        }\n        .RegisterFormButton{\n            width: 50%;\n\n        }\n\t\t.RegisterForm_wrapper{\n\t\t\twidth: 100%;\n            margin-top: 35px;\n\t\t\tdisplay: flex;\n\t\t\tjustify-content: center;\n\t\t\tflex-direction: column;\n\t\t\tgap: 30px;\n\t\t\talign-items: center;\n\t\t}\n\n    </style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<style>\n        .RegisterForm{\n\t\t\tbox-sizing: border-box;\n            display: flex;\n            flex-direction: column;\n\t\t\tgap: 14px;\n\t\t\tpadding: 26px;\n\t\t\twidth: 100%;\n            align-items: center;\n\t\t\tbackground: rgba(17, 17, 17, 0.94);\n\t\t\tborder: 1px solid var(--color-border-gray);\n        }\n        .RegisterFormButton{\n\t\t\twidth: 100%;\n\t\t\tmargin-top: 6px;\n        }\n\t\t.RegisterFormButton .button{\n\t\t\twidth: 100%;\n\t\t\tmin-height: 44px;\n\t\t\tbackground: #0f5d6d;\n\t\t\tborder-color: #168aa3;\n\t\t}\n\t\t.RegisterFormButton .button:hover{\n\t\t\tbackground: #117189;\n\t\t}\n\t\t.RegisterForm_wrapper{\n\t\t\twidth: 100%;\n\t\t}\n\t\t#register-result{\n\t\t\tmin-height: 0;\n\t\t\tmargin-bottom: 12px;\n\t\t}\n\n    </style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

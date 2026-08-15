@@ -14,6 +14,13 @@ type InputData struct {
 	Type        string
 }
 
+func inputType(value string) string {
+	if value == "" {
+		return "text"
+	}
+	return value
+}
+
 func Input(props InputData) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -46,7 +53,7 @@ func Input(props InputData) templ.Component {
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.ResolveAttributeValue(props.Name)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/input.templ`, Line: 11, Col: 39}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/input.templ`, Line: 18, Col: 39}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 		if templ_7745c5c3_Err != nil {
@@ -59,7 +66,7 @@ func Input(props InputData) templ.Component {
 		var templ_7745c5c3_Var3 string
 		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.ResolveAttributeValue(props.Placeholder)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/input.templ`, Line: 11, Col: 73}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/input.templ`, Line: 18, Col: 73}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
 		if templ_7745c5c3_Err != nil {
@@ -70,9 +77,9 @@ func Input(props InputData) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var4 string
-		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.ResolveAttributeValue(props.Type)
+		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.ResolveAttributeValue(inputType(props.Type))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/input.templ`, Line: 11, Col: 93}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/input.templ`, Line: 18, Col: 104}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
 		if templ_7745c5c3_Err != nil {
@@ -107,7 +114,7 @@ func InputStyle() templ.Component {
 			templ_7745c5c3_Var5 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<style>\n\n.input{\n\tfont-weight: 400;\n\tfont-size: 16px;\n\twidth: 100%;\n\tborder: none;\n    border-radius: 20px;\n\theight: 80px;\n\tpadding: 20px ;\n\tcolor: #808080;\n\tbackground: #fff;\n    }\n    </style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<style>\n\n.input{\n\tbox-sizing: border-box;\n\tfont-weight: 400;\n\tfont-size: 15px;\n\twidth: 100%;\n\tborder: 1px solid var(--color-border-gray);\n    border-radius: 4px;\n\theight: 48px;\n\tpadding: 0 14px;\n\tcolor: var(--color-white);\n\tbackground: #171717;\n\ttransition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;\n}\n\n.input::placeholder{\n\tcolor: #8f8f8f;\n}\n\n.input:hover{\n\tborder-color: #666;\n}\n\n.input:focus{\n\tborder-color: var(--color-blue-accent);\n\tbackground: #1a1a1a;\n\tbox-shadow: 0 0 0 3px rgba(17, 184, 220, 0.14);\n\toutline: none;\n}\n\n@media (prefers-reduced-motion: reduce){\n\t.input{\n\t\ttransition: none;\n\t}\n}\n    </style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

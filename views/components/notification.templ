@@ -19,22 +19,42 @@ templ Notification(message string, status NotificationStatus) {
 templ NotificationStyle() {
 	<style>
     .notification{
-        padding: 30px;
-        color: white;
-        font-size: 16px;
+        padding: 12px 14px;
+        color: var(--color-white);
+        font-size: 13px;
+		line-height: 1.4;
         white-space: pre-line;
+		border: 1px solid transparent;
+		animation: notification-in 160ms ease-out;
     }
 
     .notification__fail{
         background-color: #8a05059f;
+		border-color: #b64343;
     }
 
     .notification__success{
         background-color: #309689;
+		border-color: #44b7a8;
     }
     .htmx-swapping  .notification{
         opacity: 0;
         transition: 0.15s ease-out;
     }
+	@keyframes notification-in{
+		from{
+			opacity: 0;
+			transform: translateY(-4px);
+		}
+		to{
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	@media (prefers-reduced-motion: reduce){
+		.notification{
+			animation: none;
+		}
+	}
 </style>
 }
