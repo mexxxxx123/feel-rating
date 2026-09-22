@@ -13,8 +13,8 @@ templ Menu() {
 				@components.Search()
 				@components.Button(components.ButtonProps{
 					Text:   "создать карточку",
-					IsHref: false,
-					Href:   "nil"})
+					IsHref: true,
+					Href:   "/createCardPage"})
 				{{ email, ok := ctx.Value("email").(string) }}
 				if !ok || email == "" {
 					<a class="menu__right-link">

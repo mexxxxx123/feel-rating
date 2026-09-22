@@ -1,0 +1,75 @@
+package views
+
+import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
+import "github.com/mexxxxx123/fin_manager_fullstack/views/layout"
+import "github.com/mexxxxx123/fin_manager_fullstack/views/widgets"
+
+templ CreateCard() {
+	@CreateCardStyle()
+	@layout.Layout(layout.LayoutProps{
+		Title:           "Создать карточку",
+		MetaDescription: "Создание новой карточки действия",
+	}) {
+		<main>
+			@layout.Header() {
+				<div class="create-card-page">
+					<div class="create-card-page__intro">
+						@components.Title("Создать карточку")
+						@components.SubTitle("Зафиксируй действие, которое хочется оставить в каталоге")
+					</div>
+					@widgets.CreateCardForm()
+				</div>
+			}
+		</main>
+	}
+}
+
+templ CreateCardStyle() {
+	<style>
+	:root {
+		--font-family: "Fira Sans", sans-serif;
+		--color-blue-accent: #11b8dc;
+		--color-dark-grey: #9b9b9b;
+		--color-light-grey: #d0d0d0;
+		--color-background-black: #050505;
+		--color-background-black2: #111;
+		--color-white: #e8e8e8;
+		--color-search-gray: #303030;
+		--color-border-gray: #3c3c3c;
+		--second-family: "Rubik", sans-serif;
+		--max-width: 948px;
+	}
+
+	body {
+		box-sizing: border-box;
+		margin: 0;
+		background-color: #222;
+		background-image: url("/public/images/абстракция.jpg");
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: cover;
+		background-attachment: fixed;
+	}
+
+	.create-card-page {
+		box-sizing: border-box;
+		width: min(100%, var(--max-width));
+		min-height: calc(100vh - 57px);
+		margin: 0 auto;
+		padding: 48px 32px 64px;
+		background: rgba(8, 8, 8, 0.94);
+		font-family: var(--font-family);
+	}
+
+	.create-card-page__intro {
+		max-width: 620px;
+		margin-bottom: 28px;
+	}
+
+	@media (max-width: 560px) {
+		.create-card-page {
+			padding: 34px 16px 44px;
+		}
+	}
+	</style>
+}

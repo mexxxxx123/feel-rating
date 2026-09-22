@@ -15,32 +15,23 @@ import (
 )
 
 type AuthHandler struct {
-	Router  fiber.Router
 	Logger  *zerolog.Logger
 	Service *AuthService
 	Store   *session.Store
 }
 
 type AuthHandlerDeps struct {
-	Router  fiber.Router
 	Logger  *zerolog.Logger
 	Service *AuthService
 	Store   *session.Store
 }
 
-func NewAuthHandler(deps AuthHandlerDeps) {
-	h := &AuthHandler{
-		Router:  deps.Router,
+func NewAuthHandler(deps AuthHandlerDeps) *AuthHandler {
+	return &AuthHandler{
 		Logger:  deps.Logger,
 		Service: deps.Service,
 		Store:   deps.Store,
 	}
-
-	deps.Router.Get("/loginPage", h.loginPage)
-	deps.Router.Get("/registerPage", h.RegisterPage)
-	deps.Router.Post("/register", h.Register)
-	deps.Router.Post("/login", h.login)
-	deps.Router.Post("/logout", h.logout)
 }
 
 func (h *AuthHandler) RegisterPage(c *fiber.Ctx) error {
@@ -51,7 +42,7 @@ func (h *AuthHandler) RegisterPage(c *fiber.Ctx) error {
 
 func (h *AuthHandler) Register(c *fiber.Ctx) error {
 	// Получаем данные из формы и валидируем их
-	form := SessionInfo{
+	form := UserInput{
 		Email:    c.FormValue("RegisterEmail"),
 		Password: c.FormValue("RegisterPassword"),
 	}
@@ -90,7 +81,7 @@ func (h *AuthHandler) Register(c *fiber.Ctx) error {
 		return tadapter.Render(c, component, http.StatusInternalServerError)
 	}
 
-	// получаем сессию и сохраняем в ней email и пароль
+	// получаем сессию и сохраняем в ней userID
 	sess, err := h.Store.Get(c)
 	if err != nil {
 		panic(err)
@@ -108,17 +99,17 @@ func (h *AuthHandler) Register(c *fiber.Ctx) error {
 	return c.Redirect("/", http.StatusOK)
 }
 
-func (h *AuthHandler) loginPage(c *fiber.Ctx) error {
+func (h *AuthHandler) LoginPage(c *fiber.Ctx) error {
 
 	//Рендерим компонент
 	component := views.Login()
 	return tadapter.Render(c, component, http.StatusOK)
 }
 
-func (h *AuthHandler) login(c *fiber.Ctx) error {
+func (h *AuthHandler) Login(c *fiber.Ctx) error {
 
 	// Получаем данные из формы и валидируем их
-	form := SessionInfo{
+	form := UserInput{
 		Email:    c.FormValue("LoginEmail"),
 		Password: c.FormValue("LoginPassword"),
 	}
@@ -161,16 +152,14 @@ func (h *AuthHandler) login(c *fiber.Ctx) error {
 	if err != nil {
 		panic(err)
 	}
-	// sess.Set("email", form.Email)
 	sess.Set("userID", user.ID)
 
 	// Логируем userID для отладки
-	userID, ok := sess.Get("userID").(uint)
-	if !ok {
-		h.Logger.Error().Msg("ошибка получения userID из сессии при логине")
-
-	}
-	h.Logger.Info().Msgf("User ID: %d", userID)
+	// userID, ok := sess.Get("userID").(uint)
+	// if !ok {
+	// 	h.Logger.Error().Msg("ошибка получения userID из сессии при логине")
+	// }
+	// h.Logger.Info().Msgf("User ID: %d", userID)
 	// Сохраняем сессию и проверяем email и пароль
 	if err := sess.Save(); err != nil {
 		panic(err)
@@ -180,7 +169,7 @@ func (h *AuthHandler) login(c *fiber.Ctx) error {
 	return c.Redirect("/", http.StatusOK)
 }
 
-func (h *AuthHandler) logout(c *fiber.Ctx) error {
+func (h *AuthHandler) Logout(c *fiber.Ctx) error {
 	//получаем сессию и удаляем из нее userID
 	sess, err := h.Store.Get(c)
 	if err != nil {

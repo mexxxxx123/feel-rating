@@ -1,6 +1,6 @@
 package auth
 
-type SessionInfo struct {
+type UserInput struct {
 	Email    string
 	Password string
 }

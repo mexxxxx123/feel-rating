@@ -8,20 +8,11 @@ import (
 type HomeHandler struct {
 }
 
-func NewHomeHandler(router fiber.Router) *HomeHandler {
-	h := &HomeHandler{}
-	return h
+func NewHomeHandler() *HomeHandler {
+	return &HomeHandler{}
 }
 
-func (h *HomeHandler) RegisterRoutes(
-	router fiber.Router,
-	middleware ...fiber.Handler,
-) {
-	handlers := append(middleware, h.home)
-	router.Get("/", handlers...)
-}
-
-func (h *HomeHandler) home(c *fiber.Ctx) error {
+func (h *HomeHandler) Home(c *fiber.Ctx) error {
 
 	// Рендерим компонент с использованием tadapter
 	component := views.Main()

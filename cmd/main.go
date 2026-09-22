@@ -7,8 +7,10 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"github.com/mexxxxx123/fin_manager_fullstack/configs"
 	"github.com/mexxxxx123/fin_manager_fullstack/internal/auth"
+	"github.com/mexxxxx123/fin_manager_fullstack/internal/card"
 	"github.com/mexxxxx123/fin_manager_fullstack/internal/home"
 	"github.com/mexxxxx123/fin_manager_fullstack/internal/user"
+	"github.com/mexxxxx123/fin_manager_fullstack/middleware"
 	"github.com/mexxxxx123/fin_manager_fullstack/pkg/database"
 	"github.com/mexxxxx123/fin_manager_fullstack/pkg/logger"
 )
@@ -36,23 +38,32 @@ func main() {
 
 	// Создание репозитория
 	UserRepo := user.NewUserRepository(db)
+	CardRepo := card.NewCardRepository(db, logger)
 
 	// Создание сервиса
 	authService := auth.NewAuthService(UserRepo)
+	cardService := card.NewCardService(CardRepo, logger)
 
 	// Создание middleware
-	authMiddleware := auth.NewAuthMiddleware(store, UserRepo)
+	authMiddleware := middleware.NewAuthMiddleware(store, UserRepo)
 
 	// Создание handler
-	homeHandler := home.NewHomeHandler(app)
-	auth.NewAuthHandler(auth.AuthHandlerDeps{
-		Router:  app,
+	homeHandler := home.NewHomeHandler()
+	authHandler := auth.NewAuthHandler(auth.AuthHandlerDeps{
 		Logger:  logger,
 		Service: authService,
 		Store:   store,
 	})
+	cardHandler := card.NewCardHandler(card.CardHandlerDeps{
+		Logger:  logger,
+		Service: cardService,
+	})
 
-	homeHandler.RegisterRoutes(app, authMiddleware.RequireAuth)
+	registerRoutes(app, AppHandlers{
+		Home: homeHandler,
+		Auth: authHandler,
+		Card: cardHandler,
+	}, authMiddleware)
 
 	logger.Info().Msg("Server is running on port 3001")
 	err := app.Listen(":3001")

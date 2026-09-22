@@ -1,0 +1,179 @@
+package widgets
+
+import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
+
+templ CreateCardForm() {
+	@CreateCardFormStyle()
+	<div class="CreateCardForm_wrapper">
+		<div id="create-card-result"></div>
+		<form
+			class="CreateCardForm"
+			action="/createCard"
+			hx-post="/createCard"
+			method="post"
+			hx-trigger="submit"
+			hx-target="#create-card-result"
+			enctype="multipart/form-data"
+		>
+			// hx-target-error="#create-card-result"
+			// hx-swap="innerHTML swap:1s"
+			// hx-on--after-request="if(event.detail.successful) this.reset()"
+			<div class="CreateCardForm_field CreateCardForm_field--image">
+				<label for="card-image">Обложка</label>
+				<input id="card-image" name="CardImage" type="file" accept="image/png,image/jpeg,image/webp" required/>
+			</div>
+			<div class="CreateCardForm_field">
+				<label>Название</label>
+				@components.Input(components.InputData{
+					Name:        "CardTitle",
+					Placeholder: "читать достоевского ночью",
+					Type:        "text",
+				})
+			</div>
+			<div class="CreateCardForm_field">
+				<label for="card-description">Заметка</label>
+				<textarea id="card-description" name="CardDescription" placeholder="лампа, тишина, книга как будто смотрит на тебя" maxlength="1000"></textarea>
+			</div>
+			<div class="CreateCardForm_field">
+				<label>Теги</label>
+				@components.Input(components.InputData{
+					Name:        "CardTags",
+					Placeholder: "книга, ночь, одиночество",
+					Type:        "text",
+				})
+			</div>
+			<div class="CreateCardForm_actions">
+				@components.Button(components.ButtonProps{
+					Text:   "опубликовать карточку",
+					IsHref: false,
+					Href:   "nil",
+					Type:   "submit",
+				})
+			</div>
+		</form>
+	</div>
+}
+
+templ CreateCardFormStyle() {
+	<style>
+	.CreateCardForm_wrapper {
+		width: 100%;
+	}
+
+	.CreateCardForm {
+		display: grid;
+		grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr);
+		gap: 22px 28px;
+		box-sizing: border-box;
+		width: 100%;
+		padding: 28px;
+		background: #111;
+		border: 1px solid var(--color-border-gray);
+	}
+
+	.CreateCardForm_field {
+		display: flex;
+		flex-direction: column;
+		gap: 9px;
+	}
+
+	.CreateCardForm_field label {
+		color: var(--color-blue-accent);
+		font-size: 12px;
+		font-weight: 700;
+	}
+
+	.CreateCardForm_field--image {
+		grid-row: span 3;
+		padding-right: 28px;
+		border-right: 1px solid var(--color-border-gray);
+	}
+
+	.CreateCardForm_field--image input {
+		box-sizing: border-box;
+		min-height: 240px;
+		padding: 18px;
+		border: 1px dashed #555;
+		border-radius: 4px;
+		background: #171717;
+		color: var(--color-light-grey);
+		cursor: pointer;
+	}
+
+	.CreateCardForm textarea {
+		box-sizing: border-box;
+		width: 100%;
+		min-height: 140px;
+		padding: 13px 14px;
+		resize: vertical;
+		border: 1px solid var(--color-border-gray);
+		border-radius: 4px;
+		background: #171717;
+		color: var(--color-white);
+		font-family: inherit;
+		font-size: 15px;
+		line-height: 1.45;
+	}
+
+	.CreateCardForm textarea::placeholder {
+		color: #8f8f8f;
+	}
+
+	.CreateCardForm textarea:hover {
+		border-color: #666;
+	}
+
+	.CreateCardForm textarea:focus {
+		border-color: var(--color-blue-accent);
+		box-shadow: 0 0 0 3px rgba(17, 184, 220, 0.14);
+		outline: none;
+	}
+
+	.CreateCardForm_actions {
+		display: flex;
+		grid-column: 1 / -1;
+		justify-content: flex-end;
+		padding-top: 6px;
+	}
+
+	.CreateCardForm_actions .button {
+		min-height: 44px;
+		background: #0f5d6d;
+		border-color: #168aa3;
+	}
+
+	.CreateCardForm_actions .button:hover {
+		background: #117189;
+	}
+
+	#create-card-result {
+		min-height: 0;
+		margin-bottom: 12px;
+	}
+
+	@media (max-width: 700px) {
+		.CreateCardForm {
+			grid-template-columns: 1fr;
+			padding: 20px;
+		}
+
+		.CreateCardForm_field--image {
+			grid-row: auto;
+			padding-right: 0;
+			padding-bottom: 22px;
+			border-right: 0;
+			border-bottom: 1px solid var(--color-border-gray);
+		}
+
+		.CreateCardForm_actions {
+			grid-column: auto;
+		}
+	}
+
+	@media (max-width: 440px) {
+		.CreateCardForm_actions .button {
+			width: 100%;
+		}
+	}
+	</style>
+}

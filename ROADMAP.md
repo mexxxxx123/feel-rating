@@ -1,125 +1,203 @@
-# Finance Manager: roadmap
+# logg: план развития
 
-This file is the current development route. The rule is simple: finish one
-small vertical slice, check it manually, commit it, then take the next slice.
-Do not try to build the whole product in one pass.
+Этот roadmap задаёт ближайший вектор, а не пытается заранее описать весь
+проект. Подробно планируем только текущий этап и следующий за ним. После
+каждого работающего сценария пересматриваем дальнейшие шаги.
 
-## Current checkpoint
+## Идея проекта
 
-- [ ] Make the project compile again: `HomeRepository` is still called
-  `Repository` in `internal/home/handler.go`.
-- [ ] Run `templ generate` after changing `.templ` files.
-- [ ] Run `go test ./cmd ./configs ./pkg/... ./internal/...` before a commit.
-- [ ] Start the app and make sure `/loginPage` and `/` open.
+`logg` — публичный каталог человеческих действий, привычек и ритуалов.
 
-## Stage 1: foundation
+Пользователь создаёт карточку действия с фотографией, короткой заметкой и
+тегами. Другие люди могут открыть карточку и поставить собственную оценку.
+На карточке отображается средняя оценка всех пользователей.
 
-Goal: the app starts predictably and connects to its own database.
+Перед созданием новой карточки сайт ищет похожие существующие карточки и
+предлагает присоединиться к одной из них. Если пользователь соглашается, новая
+карточка не создаётся: пользователь открывает существующую и ставит свою
+оценку. Если подходящего варианта нет, создаётся новая карточка.
 
-- [ ] Leave one database approach: GORM for now. Do not use the old pgx pool
-  at the same time.
-- [ ] Keep configuration in `.env`; document required variables in `.env.example`.
-- [ ] Keep database data outside the source tree or move the Compose storage
-  to a named Docker volume, so `go test ./...` can scan the project cleanly.
-- [ ] Make the migration command reliable: connect to the configured database,
-  migrate `User`, and return errors clearly.
-- [ ] Verify with Postgres Explorer that the `users` table appears in
-  `fin_manager` on port `5543`.
+## Зафиксированные решения
 
-Commit idea: `chore: configure local postgres database`
+- Каталог и отдельные карточки доступны без авторизации.
+- Регистрация нужна для создания карточек и выставления оценок.
+- Карточка является общей сущностью, а не копией для каждого пользователя.
+- У карточки есть автор, но автор определяется сервером по текущей сессии.
+  Пользователь не вводит автора в форме.
+- Оценка принадлежит конкретному пользователю и конкретной карточке.
+- Один пользователь может иметь только одну оценку одной карточки. Повторное
+  оценивание изменяет предыдущую оценку.
+- Общий рейтинг карточки — среднее значение пользовательских оценок.
+- Первая шкала оценки: от `0.0` до `10.0` с шагом `0.1`.
+- Незалогиненный пользователь может смотреть каталог, но не может создавать и
+  оценивать.
 
-## Stage 2: users and session authentication
+## Уже готово
 
-Goal: a person can create an account, sign in, stay signed in, and sign out.
+- [x] Локальный Postgres и подключение через GORM.
+- [x] Модель пользователя и автоматическая миграция.
+- [x] Регистрация с хешированием пароля через bcrypt.
+- [x] Вход и выход через серверные сессии.
+- [x] Хранение `userID` в сессии.
+- [x] Middleware для защищённых маршрутов.
+- [x] Отображение email текущего пользователя в меню.
+- [x] Базовые страницы login/register и состояния форм.
+- [x] Базовый интерфейс каталога и демонстрационные карточки.
 
-- [ ] Add `GET /registerPage` and `POST /register`.
-- [ ] Validate name, email, and password on the server.
-- [ ] Hash passwords with bcrypt before saving them. Never store or log a raw
-  password.
-- [ ] Implement login through `AuthService` and `UserRepository`.
-- [ ] Put only the user ID in the session, not the email/password pair.
-- [ ] Add an auth middleware: it reads the session and loads the current user.
-- [ ] Protect `/`; unauthenticated users should be redirected to `/loginPage`.
-- [ ] Make the menu display the current user's email safely.
-- [ ] Make logout clear the session.
+## Текущий этап: модель карточки
 
-Manual scenario:
+Цель: подготовить данные для первой настоящей карточки, пока без формы и
+интерфейса создания.
 
-1. Register a new user.
-2. Log in with the account.
-3. Refresh `/` and confirm the session remains.
-4. Log out.
-5. Try opening `/` and confirm the redirect to login.
+Минимальные сущности:
 
-Commit ideas:
+### Card
 
-- `feat(auth): add user registration`
-- `feat(auth): add session login and logout`
-- `feat(auth): protect home page with middleware`
+- `ID` и даты из `gorm.Model`.
+- `AuthorID` — ссылка на пользователя, создавшего карточку.
+- `Title` — название действия.
+- `Note` — короткая заметка или описание впечатления.
+- `ImagePath` — путь или URL изображения.
 
-## Stage 3: finance domain, first vertical slice
+### Tag
 
-Goal: the logged-in user can record and see their own transactions.
+- `ID`.
+- `Name` — нормализованное уникальное название тега.
+- Связь many-to-many между карточками и тегами.
 
-- [ ] Decide the first minimal transaction fields: amount, type (income or
-  expense), category, date, note.
-- [ ] Create the GORM model and migration.
-- [ ] Add a page/form to create a transaction.
-- [ ] Save transactions only for the current user.
-- [ ] Show the current user's transaction list on the home page.
-- [ ] Add simple total income, total expense, and current balance.
+### Rating
 
-Manual scenario: create two incomes and two expenses, refresh the page, then
-check that the totals match and another account cannot see them.
+- `ID`.
+- `UserID`.
+- `CardID`.
+- `Value` — целое число в десятых долях: `54` означает `5.4`.
+- Уникальная пара `UserID + CardID`.
 
-Commit ideas:
+Задачи:
 
-- `feat(transactions): add transaction model`
-- `feat(transactions): create transactions for current user`
-- `feat(home): show transaction balance summary`
+- [ ] Создать пакет `internal/card`.
+- [ ] Описать модели `Card`, `Tag` и `Rating`.
+- [ ] Добавить связи и ограничения GORM.
+- [ ] Добавить модели в миграцию.
+- [ ] Запустить миграцию и проверить таблицы через Postgres Explorer.
+- [ ] Решить перед созданием формы: обязан ли автор поставить первоначальную
+  оценку своей карточке.
 
-## Stage 4: make the app pleasant to use
+Результат этапа: таблицы созданы, связи понятны, приложение запускается.
 
-Goal: the basic workflow feels like a finance manager, not a database form.
+Возможный коммит:
 
-- [ ] Edit and delete a transaction.
-- [ ] Filter by date, category, and income/expense type.
-- [ ] Add categories owned by a user, with a small default set.
-- [ ] Add empty, loading, and form-error states.
-- [ ] Polish the main page around quick entry and readable totals.
+```text
+feat(cards): add card rating and tag models
+```
 
-## Stage 5: reliability and learning depth
+## Этап 2: создание карточки
 
-Goal: learn the engineering pieces once the core product exists.
+Цель: авторизованный пользователь создаёт карточку, и она сохраняется в БД.
 
-- [ ] Add a few focused tests for the important rules: password hashing,
-  registration validation, login failure, and user data isolation.
-- [ ] Add structured errors and useful logs without passwords or tokens.
-- [ ] Add database migrations with versions if AutoMigrate stops being enough.
-- [ ] Write a short README: start commands, env variables, ports, and project
-  structure.
-- [ ] Add JWT only when you have a concrete client/API use case. The browser
-  app with server-rendered pages can keep sessions.
+- [ ] Добавить страницу или модальное окно создания карточки.
+- [ ] Добавить поля: название, изображение, заметка и теги.
+- [ ] Сделать серверную валидацию обязательных полей.
+- [ ] Получать `AuthorID` из текущего пользователя, а не из формы.
+- [ ] Реализовать загрузку изображения в локальную директорию проекта.
+- [ ] Создать `CardRepository`, `CardService` и `CardHandler` только с нужными
+  для этого сценария методами.
+- [ ] После успешного создания перенаправлять на страницу карточки.
 
-## Things intentionally postponed
+Ручная проверка:
 
-- JWT and refresh tokens.
-- Repository abstractions beyond the repositories you actually use.
-- A microservice split.
-- Complex budgeting, analytics, recurring payments, or notifications.
-- Broad test coverage before the first working transaction flow.
+1. Войти в аккаунт.
+2. Создать карточку с изображением и тегами.
+3. Проверить запись и связи в Postgres.
+4. Открыть созданную карточку.
+5. Попробовать отправить некорректную форму.
 
-## Working rhythm for each task
+## Этап 3: публичный каталог
 
-1. Write one small result you want: for example, "a registered user is saved
-   with a hashed password".
-2. Find the route, handler, service, repository, model, and template involved.
-3. Change the smallest set of files that makes that result work.
-4. Run formatter/generator/checks: `gofmt`, `templ generate` when needed, then
-   `go test` for the touched packages.
-5. Check the browser and database manually.
-6. Make one focused commit.
+Цель: любой посетитель видит настоящие карточки вместо демонстрационных.
 
-When you get stuck, classify the failure first: browser/form, route/handler,
-session, service, database, template, or generated code. Then inspect the
-boundary between the last working layer and the first failing one.
+- [ ] Получать карточки из БД.
+- [ ] Передавать данные в templ-компонент карточки через props.
+- [ ] Добавить страницу отдельной карточки.
+- [ ] Показывать автора, изображение, заметку, теги и средний рейтинг.
+- [ ] Добавить состояние пустого каталога.
+- [ ] Сначала сортировать карточки по дате создания.
+
+Ручная проверка: открыть каталог и карточку в приватном окне без авторизации.
+
+## Этап 4: личная оценка
+
+Цель: другой пользователь ставит карточке оценку, после чего общий рейтинг
+пересчитывается.
+
+- [ ] Добавить элемент выбора оценки от `0.0` до `10.0`.
+- [ ] Защитить отправку оценки middleware авторизации.
+- [ ] Создавать новую оценку или обновлять прежнюю.
+- [ ] Рассчитывать среднюю оценку и количество оценивших.
+- [ ] Не позволять одному пользователю создавать несколько оценок одной
+  карточки.
+- [ ] Показать пользователю его собственную оценку.
+
+Первый полный сценарий проекта:
+
+1. Первый пользователь регистрируется и создаёт карточку.
+2. Карточка появляется в публичном каталоге.
+3. Второй пользователь открывает её и ставит оценку.
+4. На карточке обновляется средний рейтинг.
+
+## Этап 5: поиск похожих карточек
+
+Цель: перед созданием уменьшать количество дубликатов.
+
+Первая версия механизма не использует ML или embeddings:
+
+- [ ] Нормализовать название: регистр, пробелы и простая пунктуация.
+- [ ] Искать кандидатов по похожести названия и пересечению тегов.
+- [ ] Показывать перед сохранением до трёх похожих карточек.
+- [ ] Дать выбор: открыть найденную карточку или всё равно создать новую.
+- [ ] При выборе существующей карточки перейти к выставлению оценки.
+- [ ] Настроить порог похожести на реальных примерах.
+
+Более умный семантический поиск рассматриваем только после того, как простая
+версия покажет реальные недостатки.
+
+## После первой версии
+
+Эти направления важны, но пока не входят в текущий план:
+
+- профили пользователей и список созданных карточек;
+- новые, популярные, странные и случайные карточки;
+- поиск и фильтрация по тегам;
+- редактирование и удаление карточек;
+- избранное;
+- комментарии;
+- жалобы и модерация;
+- хранение изображений во внешнем объектном хранилище;
+- постоянное хранилище сессий, чтобы вход переживал перезапуск сервера;
+- рекомендации и семантический поиск.
+
+## Технические задачи по мере необходимости
+
+- [ ] Добавить `.env.example` без секретов.
+- [ ] Перевести Docker Postgres с `./postgres-data` на named volume, чтобы
+  `go test ./...` не упирался в права директории.
+- [ ] Добавить recovery middleware и единообразную обработку ошибок.
+- [ ] Добавить несколько тестов на важные правила: уникальность оценки,
+  пересчёт среднего рейтинга и доступ к созданию карточки.
+- [ ] Перейти с `AutoMigrate` на версионируемые миграции, когда изменения схемы
+  начнут затрагивать реальные данные.
+- [ ] Обновить README с командами запуска, миграции и переменными окружения.
+
+## Рабочий ритм
+
+Для каждой задачи:
+
+1. Сформулировать один наблюдаемый результат.
+2. Изменить только необходимые model/repository/service/handler/template.
+3. Выполнить `templ generate`, если менялись `.templ`-файлы.
+4. Выполнить `gofmt` и тесты затронутых пакетов.
+5. Проверить сценарий в браузере и данные в Postgres.
+6. Сделать один тематический коммит.
+
+Если задача начинает требовать сразу несколько новых больших подсистем, её
+нужно разделить на более маленькие работающие сценарии и обновить этот файл.
