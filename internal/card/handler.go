@@ -94,7 +94,6 @@ func (h *CardHandler) SaveImage(c *fiber.Ctx) (string, error) {
 	if err != nil {
 		return "", err
 	}
-
 	uploadDir := "./uploads/cardImages/"
 	if err := os.MkdirAll(uploadDir, 0755); err != nil {
 		return "", err
@@ -108,7 +107,8 @@ func (h *CardHandler) SaveImage(c *fiber.Ctx) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return ImagePath, nil
+	imageURL := "/uploads/cardImages/" + Image.Filename
+	return imageURL, nil
 }
 
 func GetFormAndValidate(c *fiber.Ctx) (CardInput, *validate.Errors) {

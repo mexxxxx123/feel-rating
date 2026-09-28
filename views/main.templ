@@ -4,7 +4,7 @@ import "github.com/mexxxxx123/fin_manager_fullstack/views/layout"
 import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
 import "github.com/mexxxxx123/fin_manager_fullstack/views/widgets"
 
-templ Main() {
+templ Main(cards []components.CardFront) {
 	@MainStyle()
 	@layout.Layout(layout.LayoutProps{
 		Title:           "Найди работу мечты",
@@ -15,7 +15,7 @@ templ Main() {
 			<div class="main_wrapper">
 				@components.Banner()
 				@widgets.TitleBlock()
-				@widgets.CoreBlock()
+				@widgets.CoreBlock(cards)
 			</div>
 		</main>
 	}

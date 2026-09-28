@@ -54,3 +54,7 @@ func parseTags(tagsString string) []Tag {
 	}
 	return tags
 }
+
+func (s *CardService) GetAllCards() ([]Card, error) {
+	return s.Repository.GetAllCards()
+}

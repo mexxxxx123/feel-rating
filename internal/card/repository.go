@@ -26,3 +26,20 @@ func (repo *CardRepository) create(card *Card) (*Card, error) {
 	repo.Logger.Info().Msg("Card created successfully in repo")
 	return card, nil
 }
+
+func (repo *CardRepository) GetAllCards() ([]Card, error) {
+	var cards []Card
+
+	result := repo.Database.
+		Preload("Author").
+		Preload("Tags").
+		Order("created_at DESC").
+		// Where("deleted_at is null").
+		Find(&cards)
+
+	if result.Error != nil {
+		repo.Logger.Error().Err(result.Error).Msg("Error retrieving cards in repo")
+		return nil, result.Error
+	}
+	return cards, nil
+}

@@ -26,6 +26,7 @@ func main() {
 	// Создание приложения
 	app := fiber.New()
 	app.Static("/public", "./public")
+	app.Static("/uploads", "./uploads")
 	app.Use(fiberzerolog.New(fiberzerolog.Config{
 		Logger: logger,
 	}))
@@ -48,7 +49,10 @@ func main() {
 	authMiddleware := middleware.NewAuthMiddleware(store, UserRepo)
 
 	// Создание handler
-	homeHandler := home.NewHomeHandler()
+	homeHandler := home.NewHomeHandler(home.HomeHandlerDeps{
+		Logger:  logger,
+		Service: cardService,
+	})
 	authHandler := auth.NewAuthHandler(auth.AuthHandlerDeps{
 		Logger:  logger,
 		Service: authService,
