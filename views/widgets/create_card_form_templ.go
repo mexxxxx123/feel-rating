@@ -35,7 +35,7 @@ func CreateCardForm() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"CreateCardForm_wrapper\"><div id=\"create-card-result\"></div><form class=\"CreateCardForm\" action=\"/createCard\" hx-post=\"/createCard\" method=\"post\" hx-trigger=\"submit\" hx-target=\"#create-card-result\" enctype=\"multipart/form-data\"><div class=\"CreateCardForm_field CreateCardForm_field--image\"><label for=\"card-image\">Обложка</label> <input id=\"card-image\" name=\"CardImage\" type=\"file\" accept=\"image/png,image/jpeg,image/webp\" required></div><div class=\"CreateCardForm_field\"><label>Название</label>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"CreateCardForm_wrapper\" hx-ext=\"response-targets\"><div id=\"create-card-result\"></div><form class=\"CreateCardForm\" action=\"/createCard\" hx-post=\"/createCard\" method=\"post\" hx-trigger=\"submit\" hx-target=\"#create-card-result\" hx-target-error=\"#create-card-result\" hx-swap=\"innerHTML swap:1s\" enctype=\"multipart/form-data\"><div class=\"CreateCardForm_field CreateCardForm_field--image\"><label for=\"card-image\">Обложка</label> <input id=\"card-image\" name=\"CardImage\" type=\"file\" accept=\"image/png,image/jpeg,image/webp\" required></div><div class=\"CreateCardForm_field\"><label>Название</label>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

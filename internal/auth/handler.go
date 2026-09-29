@@ -100,9 +100,10 @@ func (h *AuthHandler) Register(c *fiber.Ctx) error {
 }
 
 func (h *AuthHandler) LoginPage(c *fiber.Ctx) error {
+	next := c.Query("next")
 
 	//Рендерим компонент
-	component := views.Login()
+	component := views.Login(next)
 	return tadapter.Render(c, component, http.StatusOK)
 }
 
@@ -112,6 +113,7 @@ func (h *AuthHandler) Login(c *fiber.Ctx) error {
 	form := UserInput{
 		Email:    c.FormValue("LoginEmail"),
 		Password: c.FormValue("LoginPassword"),
+		Next:     safeNext(c.FormValue("next")),
 	}
 	errors := validate.Validate(
 		&validators.EmailIsPresent{
@@ -165,8 +167,8 @@ func (h *AuthHandler) Login(c *fiber.Ctx) error {
 		panic(err)
 	}
 
-	c.Response().Header.Add("Hx-Redirect", "/")
-	return c.Redirect("/", http.StatusOK)
+	c.Response().Header.Add("Hx-Redirect", form.Next)
+	return c.Redirect(form.Next, http.StatusOK)
 }
 
 func (h *AuthHandler) Logout(c *fiber.Ctx) error {
@@ -185,4 +187,13 @@ func (h *AuthHandler) Logout(c *fiber.Ctx) error {
 	c.Response().Header.Add("Hx-Redirect", "/loginPage")
 	return c.Redirect("/loginPage", http.StatusOK)
 
+}
+
+func safeNext(next string) string {
+	switch next {
+	case "/createCardPage":
+		return next
+	default:
+		return "/"
+	}
 }

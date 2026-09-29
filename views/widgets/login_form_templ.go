@@ -10,7 +10,7 @@ import templruntime "github.com/a-h/templ/runtime"
 
 import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
 
-func LoginForm() templ.Component {
+func LoginForm(next string) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -46,7 +46,20 @@ func LoginForm() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</div><div class=\"LoginInput\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</div><input type=\"hidden\" name=\"next\" value=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var2 string
+		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.ResolveAttributeValue(next)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/widgets/login_form.templ`, Line: 26, Col: 48}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "\"><div class=\"LoginInput\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -58,7 +71,7 @@ func LoginForm() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</div><div class=\"LoginFormButton\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</div><div class=\"LoginFormButton\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -70,7 +83,7 @@ func LoginForm() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</div></form></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div></form></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -94,12 +107,12 @@ func LoginFormStyle() templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var2 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var2 == nil {
-			templ_7745c5c3_Var2 = templ.NopComponent
+		templ_7745c5c3_Var3 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var3 == nil {
+			templ_7745c5c3_Var3 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<style>\n        .LoginForm{\n\t\t\tbox-sizing: border-box;\n            display: flex;\n            flex-direction: column;\n\t\t\tgap: 14px;\n\t\t\tpadding: 26px;\n\t\t\twidth: 100%;\n            align-items: center;\n\t\t\tbackground: rgba(17, 17, 17, 0.94);\n\t\t\tborder: 1px solid var(--color-border-gray);\n        }\n        .LoginFormButton{\n\t\t\twidth: 100%;\n\t\t\tmargin-top: 6px;\n        }\n\t\t.LoginFormButton .button{\n\t\t\twidth: 100%;\n\t\t\tmin-height: 44px;\n\t\t\tbackground: #0f5d6d;\n\t\t\tborder-color: #168aa3;\n\t\t}\n\t\t.LoginFormButton .button:hover{\n\t\t\tbackground: #117189;\n\t\t}\n\t\t.LoginForm_wrapper{\n\t\t\twidth: 100%;\n\t\t}\n\t\t#login-result{\n\t\t\tmin-height: 0;\n\t\t\tmargin-bottom: 12px;\n\t\t}\n\n    </style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<style>\n        .LoginForm{\n\t\t\tbox-sizing: border-box;\n            display: flex;\n            flex-direction: column;\n\t\t\tgap: 14px;\n\t\t\tpadding: 26px;\n\t\t\twidth: 100%;\n            align-items: center;\n\t\t\tbackground: rgba(17, 17, 17, 0.94);\n\t\t\tborder: 1px solid var(--color-border-gray);\n        }\n        .LoginFormButton{\n\t\t\twidth: 100%;\n\t\t\tmargin-top: 6px;\n        }\n\t\t.LoginFormButton .button{\n\t\t\twidth: 100%;\n\t\t\tmin-height: 44px;\n\t\t\tbackground: #0f5d6d;\n\t\t\tborder-color: #168aa3;\n\t\t}\n\t\t.LoginFormButton .button:hover{\n\t\t\tbackground: #117189;\n\t\t}\n\t\t.LoginForm_wrapper{\n\t\t\twidth: 100%;\n\t\t}\n\t\t#login-result{\n\t\t\tmin-height: 0;\n\t\t\tmargin-bottom: 12px;\n\t\t}\n\n    </style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

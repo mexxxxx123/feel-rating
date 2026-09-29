@@ -1,6 +1,7 @@
 package card
 
 import (
+	"errors"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -15,6 +16,10 @@ import (
 	"github.com/mexxxxx123/fin_manager_fullstack/views/components"
 	"github.com/rs/zerolog"
 )
+
+const maxImageSize int64 = 10 * 1024 * 1024
+
+var errImageTooLarge = errors.New("image is too large")
 
 type CardHandler struct {
 	Logger  *zerolog.Logger
@@ -43,14 +48,14 @@ func (h *CardHandler) Create(c *fiber.Ctx) error {
 	var component templ.Component
 
 	// Получаем форму и валидируем её
-	form, errors := GetFormAndValidate(c)
+	form, validationErrors := GetFormAndValidate(c)
 
 	// Если есть ошибки валидации, логируем их и
 	//  возвращаем уведомление пользователю
-	if len(errors.Errors) > 0 {
-		for key, value := range errors.Errors {
+	if len(validationErrors.Errors) > 0 {
+		for key, value := range validationErrors.Errors {
 			for value1 := range value {
-				h.Logger.Error().Msg(errors.Errors[key][value1])
+				h.Logger.Error().Msg(validationErrors.Errors[key][value1])
 			}
 		}
 		component = components.Notification("Введены некорректные данные", components.NotificationFail)
@@ -61,7 +66,11 @@ func (h *CardHandler) Create(c *fiber.Ctx) error {
 	ImagePath, err := h.SaveImage(c)
 	if err != nil {
 		h.Logger.Error().Err(err).Msg("Failed to save card image")
-		component = components.Notification("Ошибка при создании карты", components.NotificationFail)
+		message := "Ошибка при сохранении изображения"
+		if errors.Is(err, errImageTooLarge) {
+			message = "Изображение слишком большое. Максимальный размер — 10 МБ"
+		}
+		component = components.Notification(message, components.NotificationFail)
 		return tadapter.Render(c, component, http.StatusBadRequest)
 	}
 
@@ -86,13 +95,27 @@ func (h *CardHandler) Create(c *fiber.Ctx) error {
 		return tadapter.Render(c, component, http.StatusInternalServerError)
 	}
 
-	return c.SendString("createCard")
+	// c.Response().Header.Add("Hx-Redirect", "/")
+	// return c.Redirect("/", http.StatusOK)
+	// -----
+	// if c.Get("HX-Request") == "true" {
+	// 	c.Set("HX-Redirect", "/")
+	// 	return c.SendStatus(http.StatusOK)
+	// }
+
+	// return c.Redirect("/", http.StatusSeeOther)
+	c.Set("HX-Redirect", "/")
+	return c.SendStatus(http.StatusOK)
+
 }
 
 func (h *CardHandler) SaveImage(c *fiber.Ctx) (string, error) {
 	Image, err := c.FormFile("CardImage")
 	if err != nil {
 		return "", err
+	}
+	if Image.Size > maxImageSize {
+		return "", errImageTooLarge
 	}
 	uploadDir := "./uploads/cardImages/"
 	if err := os.MkdirAll(uploadDir, 0755); err != nil {

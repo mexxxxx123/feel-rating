@@ -4,7 +4,7 @@ import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
 
 templ CreateCardForm() {
 	@CreateCardFormStyle()
-	<div class="CreateCardForm_wrapper">
+	<div class="CreateCardForm_wrapper" hx-ext="response-targets">
 		<div id="create-card-result"></div>
 		<form
 			class="CreateCardForm"
@@ -13,10 +13,10 @@ templ CreateCardForm() {
 			method="post"
 			hx-trigger="submit"
 			hx-target="#create-card-result"
+			hx-target-error="#create-card-result"
+			hx-swap="innerHTML swap:1s"
 			enctype="multipart/form-data"
 		>
-			// hx-target-error="#create-card-result"
-			// hx-swap="innerHTML swap:1s"
 			// hx-on--after-request="if(event.detail.successful) this.reset()"
 			<div class="CreateCardForm_field CreateCardForm_field--image">
 				<label for="card-image">Обложка</label>

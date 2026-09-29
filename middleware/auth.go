@@ -3,6 +3,7 @@ package middleware
 import (
 	"log"
 	"net/http"
+	"net/url"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/session"
@@ -50,10 +51,16 @@ func (m *AuthMiddleware) RequireAuth(c *fiber.Ctx) error {
 		return c.Next()
 	}
 
+	// log.Println(c.OriginalURL())
+
+	next := url.QueryEscape(c.OriginalURL())
+	loginURL := "/loginPage?next=" + next
+
 	if c.Get("HX-Request") == "true" {
 		c.Set("HX-Redirect", "/loginPage")
 		return c.SendStatus(http.StatusUnauthorized)
 	}
 
-	return c.Redirect("/loginPage", http.StatusFound)
+	return c.Redirect(loginURL, http.StatusFound)
+
 }

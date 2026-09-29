@@ -4,7 +4,7 @@ import "github.com/mexxxxx123/fin_manager_fullstack/views/layout"
 import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
 import "github.com/mexxxxx123/fin_manager_fullstack/views/widgets"
 
-templ Login() {
+templ Login(next string) {
 	@LoginStyle()
 	@layout.Layout(layout.LayoutProps{
 		Title:           "Войти на сайт",
@@ -17,7 +17,7 @@ templ Login() {
 						@components.Title("Войти")
 						@components.SubTitle("Продолжите собирать свой каталог действий")
 					</div>
-					@widgets.LoginForm()
+					@widgets.LoginForm(next)
 					<div class="auth-page__switch">
 						<span>Впервые здесь?</span>
 						@components.Button(components.ButtonProps{

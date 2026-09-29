@@ -81,7 +81,7 @@ func CoreBlockStyle() templ.Component {
 			templ_7745c5c3_Var2 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<style>\n\n.CardBlock{\npadding-left: 19px ;\npadding-right: 19px ;\ndisplay: grid;\ngap: 14px;\ngrid-template-columns: repeat(auto-fit, minmax(210px, 1fr));\n}\n    </style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<style>\n\n.CardBlock{\npadding-left: 19px ;\npadding-right: 19px ;\npadding-bottom: 19px ;\ndisplay: grid;\ngap: 14px;\ngrid-template-columns: repeat(auto-fit, minmax(210px, 1fr));\n}\n    </style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
