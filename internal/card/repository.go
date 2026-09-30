@@ -34,7 +34,6 @@ func (repo *CardRepository) GetAllCards() ([]Card, error) {
 		Preload("Author").
 		Preload("Tags").
 		Order("created_at DESC").
-		// Where("deleted_at is null").
 		Find(&cards)
 
 	if result.Error != nil {
@@ -42,4 +41,19 @@ func (repo *CardRepository) GetAllCards() ([]Card, error) {
 		return nil, result.Error
 	}
 	return cards, nil
+}
+
+func (repo *CardRepository) GetCardByID(id uint) (*Card, error) {
+	var card Card
+
+	result := repo.Database.
+		Preload("Author").
+		Preload("Tags").
+		First(&card, id)
+
+	if result.Error != nil {
+		repo.Logger.Error().Err(result.Error).Msgf("Error retrieving card with ID %d in repo", id)
+		return nil, result.Error
+	}
+	return &card, nil
 }

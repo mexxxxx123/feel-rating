@@ -4,3 +4,4 @@
 /postgres-data
 .dockerignore
 /tasks.txt
+notes.txt

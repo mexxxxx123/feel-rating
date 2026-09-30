@@ -4,6 +4,7 @@ import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
 
 templ CreateCardForm() {
 	@CreateCardFormStyle()
+	@components.NotificationStyle()
 	<div class="CreateCardForm_wrapper" hx-ext="response-targets">
 		<div id="create-card-result"></div>
 		<form
@@ -16,13 +17,36 @@ templ CreateCardForm() {
 			hx-target-error="#create-card-result"
 			hx-swap="innerHTML swap:1s"
 			enctype="multipart/form-data"
+			hx-on--after-request="if(event.detail.successful) this.reset()"
 		>
-			// hx-on--after-request="if(event.detail.successful) this.reset()"
 			<div class="CreateCardForm_field CreateCardForm_field--image">
-				<label for="card-image">Обложка</label>
-				<input id="card-image" name="CardImage" type="file" accept="image/png,image/jpeg,image/webp" required/>
+				<div class="CreateCardForm_fieldHeading">
+					<label id="card-image-label" for="card-image">Обложка</label>
+					<span>до 10 МБ</span>
+				</div>
+				<div
+					id="card-image-dropzone"
+					class="CardImageDropzone"
+					role="button"
+					tabindex="0"
+					aria-labelledby="card-image-label"
+				>
+					<input id="card-image" name="CardImage" type="file" accept="image/png,image/jpeg,image/webp" required/>
+					<div class="CardImageDropzone_placeholder">
+						<span class="CardImageDropzone_mark" aria-hidden="true">+</span>
+						<strong>Добавить изображение</strong>
+						<span>Нажмите, перетащите или вставьте</span>
+						<small>JPEG, PNG или WebP</small>
+					</div>
+					<img
+						id="card-image-preview"
+						alt="Предпросмотр обложки"
+						hidden
+					/>
+					<span class="CardImageDropzone_replace">Нажмите, чтобы заменить</span>
+				</div>
 			</div>
-			<div class="CreateCardForm_field">
+			<div class="CreateCardForm_field CreateCardForm_field--title">
 				<label>Название</label>
 				@components.Input(components.InputData{
 					Name:        "CardTitle",
@@ -30,11 +54,11 @@ templ CreateCardForm() {
 					Type:        "text",
 				})
 			</div>
-			<div class="CreateCardForm_field">
+			<div class="CreateCardForm_field CreateCardForm_field--description">
 				<label for="card-description">Заметка</label>
 				<textarea id="card-description" name="CardDescription" placeholder="лампа, тишина, книга как будто смотрит на тебя" maxlength="1000"></textarea>
 			</div>
-			<div class="CreateCardForm_field">
+			<div class="CreateCardForm_field CreateCardForm_field--tags">
 				<label>Теги</label>
 				@components.Input(components.InputData{
 					Name:        "CardTags",
@@ -62,12 +86,17 @@ templ CreateCardFormStyle() {
 
 	.CreateCardForm {
 		display: grid;
-		grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr);
-		gap: 22px 28px;
+		grid-template-areas:
+			"image title"
+			"image description"
+			"image tags"
+			"actions actions";
+		grid-template-columns: minmax(260px, 0.85fr) minmax(320px, 1.15fr);
+		gap: 20px 32px;
 		box-sizing: border-box;
 		width: 100%;
-		padding: 28px;
-		background: #111;
+		padding: 30px;
+		background: #0e0e0e;
 		border: 1px solid var(--color-border-gray);
 	}
 
@@ -77,27 +106,154 @@ templ CreateCardFormStyle() {
 		gap: 9px;
 	}
 
-	.CreateCardForm_field label {
+	.CreateCardForm_field label,
+	.CreateCardForm_fieldHeading label {
 		color: var(--color-blue-accent);
 		font-size: 12px;
 		font-weight: 700;
 	}
 
 	.CreateCardForm_field--image {
-		grid-row: span 3;
-		padding-right: 28px;
-		border-right: 1px solid var(--color-border-gray);
+		grid-area: image;
+		min-width: 0;
 	}
 
-	.CreateCardForm_field--image input {
+	.CreateCardForm_field--title {
+		grid-area: title;
+	}
+
+	.CreateCardForm_field--description {
+		grid-area: description;
+	}
+
+	.CreateCardForm_field--tags {
+		grid-area: tags;
+	}
+
+	.CreateCardForm_fieldHeading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.CreateCardForm_fieldHeading span {
+		color: #828282;
+		font-size: 11px;
+	}
+
+	.CardImageDropzone {
+		position: relative;
+		display: grid;
+		place-items: center;
 		box-sizing: border-box;
-		min-height: 240px;
-		padding: 18px;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
 		border: 1px dashed #555;
 		border-radius: 4px;
-		background: #171717;
-		color: var(--color-light-grey);
+		background: #151515;
 		cursor: pointer;
+		transition: border-color 150ms ease, background-color 150ms ease;
+	}
+
+	.CardImageDropzone:hover {
+		border-color: #777;
+		background: #181818;
+	}
+
+	.CardImageDropzone:focus-visible {
+		border-color: var(--color-blue-accent);
+		box-shadow: 0 0 0 3px rgba(17, 184, 220, 0.14);
+		outline: none;
+	}
+
+	.CardImageDropzone--dragover {
+		border-color: var(--color-blue-accent);
+		background: #122126;
+	}
+
+	.CardImageDropzone input {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.CardImageDropzone_placeholder {
+		display: flex;
+		position: relative;
+		z-index: 1;
+		align-items: center;
+		flex-direction: column;
+		gap: 7px;
+		padding: 24px;
+		color: #a6a6a6;
+		text-align: center;
+		transition: opacity 150ms ease;
+	}
+
+	.CardImageDropzone_mark {
+		display: grid;
+		place-items: center;
+		width: 38px;
+		height: 38px;
+		margin-bottom: 5px;
+		border: 1px solid #505050;
+		border-radius: 50%;
+		color: var(--color-blue-accent);
+		font-size: 25px;
+		font-weight: 300;
+		line-height: 1;
+	}
+
+	.CardImageDropzone_placeholder strong {
+		color: var(--color-white);
+		font-size: 14px;
+	}
+
+	.CardImageDropzone_placeholder span:not(.CardImageDropzone_mark) {
+		font-size: 12px;
+	}
+
+	.CardImageDropzone_placeholder small {
+		color: #727272;
+		font-size: 11px;
+	}
+
+	#card-image-preview {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.CardImageDropzone_replace {
+		position: absolute;
+		z-index: 2;
+		right: 12px;
+		bottom: 12px;
+		left: 12px;
+		padding: 9px 10px;
+		background: rgba(0, 0, 0, 0.78);
+		color: #ddd;
+		font-size: 11px;
+		text-align: center;
+		opacity: 0;
+		transform: translateY(5px);
+		transition: opacity 150ms ease, transform 150ms ease;
+	}
+
+	.CardImageDropzone--has-image .CardImageDropzone_placeholder {
+		opacity: 0;
+	}
+
+	.CardImageDropzone--has-image:hover .CardImageDropzone_replace,
+	.CardImageDropzone--has-image:focus-visible .CardImageDropzone_replace {
+		opacity: 1;
+		transform: translateY(0);
 	}
 
 	.CreateCardForm textarea {
@@ -131,9 +287,10 @@ templ CreateCardFormStyle() {
 
 	.CreateCardForm_actions {
 		display: flex;
-		grid-column: 1 / -1;
+		grid-area: actions;
 		justify-content: flex-end;
-		padding-top: 6px;
+		border-top: 1px solid #292929;
+		padding-top: 20px;
 	}
 
 	.CreateCardForm_actions .button {
@@ -147,22 +304,28 @@ templ CreateCardFormStyle() {
 	}
 
 	#create-card-result {
-		min-height: 0;
 		margin-bottom: 12px;
+	}
+
+	#create-card-result:empty {
+		display: none;
 	}
 
 	@media (max-width: 700px) {
 		.CreateCardForm {
+			grid-template-areas:
+				"image"
+				"title"
+				"description"
+				"tags"
+				"actions";
 			grid-template-columns: 1fr;
 			padding: 20px;
 		}
 
 		.CreateCardForm_field--image {
-			grid-row: auto;
-			padding-right: 0;
-			padding-bottom: 22px;
-			border-right: 0;
-			border-bottom: 1px solid var(--color-border-gray);
+			width: min(100%, 420px);
+			margin: 0 auto;
 		}
 
 		.CreateCardForm_actions {
@@ -171,8 +334,20 @@ templ CreateCardFormStyle() {
 	}
 
 	@media (max-width: 440px) {
+		.CreateCardForm {
+			padding: 16px;
+		}
+
 		.CreateCardForm_actions .button {
 			width: 100%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.CardImageDropzone,
+		.CardImageDropzone_placeholder,
+		.CardImageDropzone_replace {
+			transition: none;
 		}
 	}
 	</style>

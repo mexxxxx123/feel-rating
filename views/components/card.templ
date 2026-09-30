@@ -1,5 +1,7 @@
 package components
 
+import "fmt"
+
 templ Card(card CardFront) {
 	@CardStyle()
 	<div class="card">
@@ -24,9 +26,13 @@ templ Card(card CardFront) {
 			</div>
 			<div class="card_describe">{ card.Description }</div>
 			<div class="card_underline"></div>
-			<div class="card_similar">открыть / похожие</div>
+			<a href={ CreatePathForCard(card.ID) } class="card_similar">открыть</a>
 		</div>
 	</div>
+}
+
+func CreatePathForCard(id uint) string {
+	return fmt.Sprintf("/card/%d", id)
 }
 
 type CardFront struct {

@@ -1,6 +1,7 @@
 package card
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/rs/zerolog"
@@ -57,4 +58,16 @@ func parseTags(tagsString string) []Tag {
 
 func (s *CardService) GetAllCards() ([]Card, error) {
 	return s.Repository.GetAllCards()
+}
+
+func (s *CardService) GetCardByID(id string) (*Card, error) {
+	// Convert the string ID to uint
+	var cardID uint
+	_, err := fmt.Sscanf(id, "%d", &cardID)
+	if err != nil {
+		s.Logger.Error().Err(err).Msgf("Invalid card ID format: %s", id)
+		return nil, err
+	}
+
+	return s.Repository.GetCardByID(cardID)
 }

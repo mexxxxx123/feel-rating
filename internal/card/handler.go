@@ -44,6 +44,26 @@ func (h *CardHandler) CreatePage(c *fiber.Ctx) error {
 	return tadapter.Render(c, component, http.StatusOK)
 }
 
+func (h *CardHandler) CardDetails(c *fiber.Ctx) error {
+	id := c.Params("id")
+	card, err := h.Service.GetCardByID(id)
+	if err != nil {
+		h.Logger.Error().Err(err).Msgf("Error retrieving card with ID %s", id)
+		component := components.Notification("Карточка не найдена", components.NotificationFail)
+		return tadapter.Render(c, component, http.StatusNotFound)
+	}
+
+	component := views.CardDetails(components.CardFront{
+		ID:          card.ID,
+		ImageUrl:    card.ImageURL,
+		Title:       card.Title,
+		Description: card.Description,
+		// AuthorName:  card.Author.Email,
+		// Tags:        card.Tags,
+	})
+	return tadapter.Render(c, component, http.StatusOK)
+}
+
 func (h *CardHandler) Create(c *fiber.Ctx) error {
 	var component templ.Component
 

@@ -30,5 +30,6 @@ func registerRoutes(
 	authed := app.Group("", authMiddleware.RequireAuth)
 	authed.Post("/logout", handlers.Auth.Logout)
 	authed.Get("/createCardPage", handlers.Card.CreatePage)
+	authed.Get("/card/:id", handlers.Card.CardDetails)
 	authed.Post("/createCard", handlers.Card.Create)
 }
