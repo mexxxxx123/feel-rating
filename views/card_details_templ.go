@@ -8,10 +8,10 @@ package views
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
 import "github.com/mexxxxx123/fin_manager_fullstack/views/layout"
+import "github.com/mexxxxx123/fin_manager_fullstack/views/widgets"
 
-func CardDetails(card components.CardFront) templ.Component {
+func CardDetails(card widgets.CardFront) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -64,27 +64,28 @@ func CardDetails(card components.CardFront) templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"create-card-page\"><div class=\"create-card-page__intro\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"card-details-page\"><nav class=\"card-details-page__breadcrumb\" aria-label=\"Навигация\"><a href=\"/\">← Все карточки</a> <span aria-hidden=\"true\">/</span> <span>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = components.Title("Создать карточку").Render(ctx, templ_7745c5c3_Buffer)
+				var templ_7745c5c3_Var4 string
+				templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(card.Title)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/card_details.templ`, Line: 18, Col: 24}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = components.SubTitle("Зафиксируй действие, которое хочется оставить в каталоге").Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</span></nav>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</div><div class=\"create-card-page__form\">")
+				templ_7745c5c3_Err = widgets.CardDetailsBlock(card).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = components.Card(card).Render(ctx, templ_7745c5c3_Buffer)
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</div></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -94,15 +95,15 @@ func CardDetails(card components.CardFront) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</main><script src=\"/public/js/create-card-image.js?v=2\"></script>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</main>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			return nil
 		})
 		templ_7745c5c3_Err = layout.Layout(layout.LayoutProps{
-			Title:           "Информация о карточке ",
-			MetaDescription: "Информация о карточке ",
+			Title:           card.Title + " — logg",
+			MetaDescription: card.Description,
 		}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
@@ -127,12 +128,12 @@ func CardDetailsStyle() templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var4 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var4 == nil {
-			templ_7745c5c3_Var4 = templ.NopComponent
+		templ_7745c5c3_Var5 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var5 == nil {
+			templ_7745c5c3_Var5 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<style>\n\t:root {\n\t\t--font-family: \"Fira Sans\", sans-serif;\n\t\t--color-blue-accent: #11b8dc;\n\t\t--color-dark-grey: #9b9b9b;\n\t\t--color-light-grey: #d0d0d0;\n\t\t--color-background-black: #050505;\n\t\t--color-background-black2: #111;\n\t\t--color-white: #e8e8e8;\n\t\t--color-search-gray: #303030;\n\t\t--color-border-gray: #3c3c3c;\n\t\t--second-family: \"Rubik\", sans-serif;\n\t\t--max-width: 948px;\n\t}\n\n\tbody {\n\t\tbox-sizing: border-box;\n\t\tmargin: 0;\n\t\tbackground-color: #222;\n\t\tbackground-image: url(\"/public/images/абстракция.jpg\");\n\t\tbackground-position: center;\n\t\tbackground-repeat: no-repeat;\n\t\tbackground-size: cover;\n\t\tbackground-attachment: fixed;\n\t}\n\n\t.create-card-page {\n\t\tbox-sizing: border-box;\n\t\twidth: min(100%, var(--max-width));\n\t\tmin-height: calc(100vh - 57px);\n\t\tmargin: 0 auto;\n\t\tpadding: 48px 32px 64px;\n\t\tbackground: rgba(8, 8, 8, 0.94);\n\t\tfont-family: var(--font-family);\n\t}\n\n\t.create-card-page__intro {\n\t\tmax-width: 620px;\n\t\tmargin-bottom: 28px;\n\t}\n\n\t@media (max-width: 560px) {\n\t\t.create-card-page {\n\t\t\tpadding: 34px 16px 44px;\n\t\t}\n\t}\n\t</style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<style>\n\t:root {\n\t\t--font-family: \"Fira Sans\", sans-serif;\n\t\t--color-blue-accent: #11b8dc;\n\t\t--color-dark-grey: #9b9b9b;\n\t\t--color-light-grey: #d0d0d0;\n\t\t--color-background-black: #050505;\n\t\t--color-background-black2: #111;\n\t\t--color-white: #e8e8e8;\n\t\t--color-search-gray: #303030;\n\t\t--color-border-gray: #3c3c3c;\n\t\t--second-family: \"Rubik\", sans-serif;\n\t\t--max-width: 948px;\n\t}\n\n\t* {\n\t\tbox-sizing: border-box;\n\t}\n\n\tbody {\n\t\tmargin: 0;\n\t\tbackground-color: #222;\n\t\tbackground-image: url(\"/public/images/абстракция.jpg\");\n\t\tbackground-position: center;\n\t\tbackground-repeat: no-repeat;\n\t\tbackground-size: cover;\n\t\tbackground-attachment: fixed;\n\t\tfont-family: var(--font-family);\n\t}\n\n\t.card-details-page {\n\t\twidth: min(100%, var(--max-width));\n\t\tmargin: 0 auto;\n\t\tpadding: 30px 32px 72px;\n\t\tbackground: rgba(8, 8, 8, 0.96);\n\t}\n\n\t.card-details-page__breadcrumb {\n\t\tdisplay: flex;\n\t\talign-items: center;\n\t\tmin-width: 0;\n\t\tmargin-bottom: 20px;\n\t\tgap: 9px;\n\t\tcolor: #656565;\n\t\tfont-family: var(--second-family);\n\t\tfont-size: 11px;\n\t}\n\n\t.card-details-page__breadcrumb a {\n\t\tcolor: #aaa;\n\t\ttext-decoration: none;\n\t\ttransition: color 150ms ease;\n\t}\n\n\t.card-details-page__breadcrumb a:hover {\n\t\tcolor: var(--color-blue-accent);\n\t}\n\n\t.card-details-page__breadcrumb span:last-child {\n\t\toverflow: hidden;\n\t\ttext-overflow: ellipsis;\n\t\twhite-space: nowrap;\n\t}\n\n\t@media (max-width: 560px) {\n\t\t.card-details-page {\n\t\t\tpadding: 22px 14px 44px;\n\t\t}\n\t}\n\t</style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

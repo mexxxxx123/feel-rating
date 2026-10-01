@@ -1,0 +1,370 @@
+package widgets
+
+import "fmt"
+
+templ CardDetailsBlock(card CardFront) {
+	@CardDetailsBlockStyle()
+	<article class="CardDetails">
+		<div class="CardDetails__hero">
+			<div class="CardDetails__cover">
+				<img
+					class="CardDetails__image"
+					src={ card.ImageUrl }
+					alt={ card.Title }
+				/>
+				<div class="CardDetails__coverShade" aria-hidden="true"></div>
+				<span class="CardDetails__number">#{ fmt.Sprintf("%03d", card.ID) }</span>
+			</div>
+			<div class="CardDetails__summary">
+				<div class="CardDetails__eyebrow">карточка действия</div>
+				<h1 class="CardDetails__title">{ card.Title }</h1>
+				if len(card.Tags) > 0 {
+					<ul class="CardDetails__tags" aria-label="Теги карточки">
+						for _, tag := range card.Tags {
+							<li>#{ tag }</li>
+						}
+					</ul>
+				}
+				<div class="CardDetails__author">
+					<div class="CardDetails__avatar" aria-hidden="true">{ authorInitial(card.AuthorEmail) }</div>
+					<div>
+						<span>автор</span>
+						<strong>{ authorName(card.AuthorEmail) }</strong>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="CardDetails__content">
+			<section class="CardDetails__note" aria-labelledby="card-note-title">
+				<div class="CardDetails__sectionHeading">
+					<span>01</span>
+					<h2 id="card-note-title">Заметка</h2>
+				</div>
+				<p>{ card.Description }</p>
+			</section>
+			<aside class="CardDetails__meta" aria-label="Информация о карточке">
+				<div class="CardDetails__sectionHeading">
+					<span>02</span>
+					<h2>Детали</h2>
+				</div>
+				<dl>
+					<div>
+						<dt>Добавил</dt>
+						<dd>{ authorName(card.AuthorEmail) }</dd>
+					</div>
+					if card.CreatedAt != "" {
+						<div>
+							<dt>Опубликовано</dt>
+							<dd>{ card.CreatedAt }</dd>
+						</div>
+					}
+					<div>
+						<dt>Номер</dt>
+						<dd>#{ card.ID }</dd>
+					</div>
+				</dl>
+			</aside>
+		</div>
+	</article>
+}
+
+func authorName(email string) string {
+	if email == "" {
+		return "неизвестный автор"
+	}
+	return email
+}
+
+func authorInitial(email string) string {
+	if email == "" {
+		return "?"
+	}
+	return string([]rune(email)[0])
+}
+
+type CardFront struct {
+	ID          uint
+	Title       string
+	Description string
+	ImageUrl    string
+	AuthorEmail string
+	Tags        []string
+	CreatedAt   string
+}
+
+templ CardDetailsBlockStyle() {
+	<style>
+	.CardDetails {
+		border: 1px solid var(--color-border-gray);
+		background: #0b0b0b;
+		color: var(--color-white);
+	}
+
+	.CardDetails__hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+		min-height: 470px;
+	}
+
+	.CardDetails__cover {
+		position: relative;
+		min-height: 470px;
+		overflow: hidden;
+		background: #191919;
+	}
+
+	.CardDetails__image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		min-height: 470px;
+		object-fit: cover;
+		transition: transform 500ms ease;
+	}
+
+	.CardDetails:hover .CardDetails__image {
+		transform: scale(1.015);
+	}
+
+	.CardDetails__coverShade {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.62));
+		pointer-events: none;
+	}
+
+	.CardDetails__number {
+		position: absolute;
+		top: 18px;
+		left: 18px;
+		padding: 7px 10px;
+		border: 1px solid rgba(255, 255, 255, 0.24);
+		background: rgba(5, 5, 5, 0.74);
+		color: #c8c8c8;
+		font-family: var(--second-family);
+		font-size: 10px;
+		letter-spacing: 0.12em;
+		backdrop-filter: blur(8px);
+	}
+
+	.CardDetails__summary {
+		display: flex;
+		box-sizing: border-box;
+		min-width: 0;
+		padding: 48px 38px 36px;
+		border-left: 1px solid var(--color-border-gray);
+		flex-direction: column;
+	}
+
+	.CardDetails__eyebrow {
+		margin-bottom: 19px;
+		color: var(--color-blue-accent);
+		font-family: var(--second-family);
+		font-size: 10px;
+		font-weight: 500;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+
+	.CardDetails__title {
+		margin: 0;
+		color: #f2f2f2;
+		font-size: clamp(30px, 4vw, 52px);
+		font-weight: 700;
+		letter-spacing: -0.035em;
+		line-height: 1.03;
+		overflow-wrap: anywhere;
+	}
+
+	.CardDetails__tags {
+		display: flex;
+		margin: 28px 0 0;
+		padding: 0;
+		gap: 8px;
+		flex-wrap: wrap;
+		list-style: none;
+	}
+
+	.CardDetails__tags li {
+		padding: 7px 10px;
+		border: 1px solid #333;
+		border-radius: 999px;
+		color: #aaa;
+		font-family: var(--second-family);
+		font-size: 11px;
+		line-height: 1;
+	}
+
+	.CardDetails__author {
+		display: flex;
+		align-items: center;
+		margin-top: auto;
+		padding-top: 38px;
+		gap: 12px;
+	}
+
+	.CardDetails__avatar {
+		display: grid;
+		width: 38px;
+		height: 38px;
+		border: 1px solid #3e3e3e;
+		border-radius: 50%;
+		background: #161616;
+		color: var(--color-blue-accent);
+		font-size: 15px;
+		font-weight: 700;
+		place-items: center;
+		text-transform: uppercase;
+	}
+
+	.CardDetails__author div:last-child {
+		display: flex;
+		min-width: 0;
+		flex-direction: column;
+		gap: 3px;
+	}
+
+	.CardDetails__author span {
+		color: #747474;
+		font-size: 10px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.CardDetails__author strong {
+		overflow: hidden;
+		color: #d6d6d6;
+		font-size: 12px;
+		font-weight: 500;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.CardDetails__content {
+		display: grid;
+		grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.45fr);
+		border-top: 1px solid var(--color-border-gray);
+	}
+
+	.CardDetails__note,
+	.CardDetails__meta {
+		box-sizing: border-box;
+		padding: 36px 38px 42px;
+	}
+
+	.CardDetails__meta {
+		border-left: 1px solid var(--color-border-gray);
+		background: #0e0e0e;
+	}
+
+	.CardDetails__sectionHeading {
+		display: flex;
+		align-items: baseline;
+		margin-bottom: 24px;
+		gap: 11px;
+	}
+
+	.CardDetails__sectionHeading span {
+		color: var(--color-blue-accent);
+		font-family: var(--second-family);
+		font-size: 9px;
+		letter-spacing: 0.08em;
+	}
+
+	.CardDetails__sectionHeading h2 {
+		margin: 0;
+		color: #dcdcdc;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.CardDetails__note p {
+		max-width: 640px;
+		margin: 0;
+		color: #c7c7c7;
+		font-family: var(--second-family);
+		font-size: 16px;
+		line-height: 1.75;
+		white-space: pre-wrap;
+	}
+
+	.CardDetails__meta dl {
+		margin: 0;
+	}
+
+	.CardDetails__meta dl > div {
+		display: grid;
+		padding: 13px 0;
+		border-bottom: 1px solid #292929;
+		gap: 5px;
+	}
+
+	.CardDetails__meta dl > div:first-child {
+		padding-top: 0;
+	}
+
+	.CardDetails__meta dt {
+		color: #707070;
+		font-size: 10px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.CardDetails__meta dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+		color: #c5c5c5;
+		font-size: 12px;
+		line-height: 1.4;
+	}
+
+	@media (max-width: 760px) {
+		.CardDetails__hero {
+			grid-template-columns: 1fr;
+		}
+
+		.CardDetails__cover,
+		.CardDetails__image {
+			min-height: 0;
+			aspect-ratio: 4 / 3;
+		}
+
+		.CardDetails__summary {
+			min-height: 320px;
+			padding: 34px 28px 28px;
+			border-top: 1px solid var(--color-border-gray);
+			border-left: 0;
+		}
+
+		.CardDetails__content {
+			grid-template-columns: 1fr;
+		}
+
+		.CardDetails__meta {
+			border-top: 1px solid var(--color-border-gray);
+			border-left: 0;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.CardDetails__summary,
+		.CardDetails__note,
+		.CardDetails__meta {
+			padding-right: 20px;
+			padding-left: 20px;
+		}
+
+		.CardDetails__title {
+			font-size: 31px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.CardDetails__image {
+			transition: none;
+		}
+	}
+	</style>
+}

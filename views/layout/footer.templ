@@ -1,0 +1,152 @@
+package layout
+
+templ Footer() {
+	@FooterStyle()
+	<footer class="footer">
+		<div class="footer__wrapper">
+			<div class="footer__main">
+				<a class="footer__brand" href="/" aria-label="logg — на главную">logg</a>
+				<p class="footer__description">
+					Каталог действий, мыслей и маленьких ритуалов,
+					которые хочется сохранить.
+				</p>
+				<nav class="footer__nav" aria-label="Навигация в подвале">
+					<a href="/">Все карточки</a>
+					<a href="/createCardPage">Создать карточку</a>
+				</nav>
+			</div>
+			<div class="footer__bottom">
+				<span>собрано людьми</span>
+				<span class="footer__status"><i aria-hidden="true"></i> каталог открыт</span>
+			</div>
+		</div>
+	</footer>
+}
+
+templ FooterStyle() {
+	<style>
+	.footer {
+		border-top: 1px solid #252525;
+		background: #050505;
+		color: #8c8c8c;
+		font-family: var(--font-family, "Open Sans", sans-serif);
+	}
+
+	.footer__wrapper {
+		width: min(100%, 948px);
+		margin: 0 auto;
+		padding: 38px 20px 20px;
+	}
+
+	.footer__main {
+		display: grid;
+		align-items: start;
+		grid-template-columns: 0.45fr 1.1fr auto;
+		gap: 38px;
+	}
+
+	.footer__brand {
+		color: #e8e8e8;
+		font-size: 22px;
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		line-height: 1;
+		text-decoration: none;
+		transition: color 150ms ease;
+	}
+
+	.footer__brand:hover {
+		color: var(--color-blue-accent, #11b8dc);
+	}
+
+	.footer__description {
+		max-width: 390px;
+		margin: 0;
+		color: #777;
+		font-family: var(--second-family, "Open Sans", sans-serif);
+		font-size: 12px;
+		line-height: 1.6;
+	}
+
+	.footer__nav {
+		display: flex;
+		align-items: flex-end;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.footer__nav a {
+		color: #aaa;
+		font-size: 11px;
+		text-decoration: none;
+		transition: color 150ms ease;
+	}
+
+	.footer__nav a:hover {
+		color: var(--color-blue-accent, #11b8dc);
+	}
+
+	.footer__bottom {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 32px;
+		padding-top: 16px;
+		border-top: 1px solid #1d1d1d;
+		color: #505050;
+		font-family: var(--second-family, "Open Sans", sans-serif);
+		font-size: 9px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.footer__status {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+	}
+
+	.footer__status i {
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: var(--color-blue-accent, #11b8dc);
+		box-shadow: 0 0 8px rgba(17, 184, 220, 0.65);
+	}
+
+	@media (max-width: 680px) {
+		.footer__main {
+			grid-template-columns: 1fr;
+			gap: 18px;
+		}
+
+		.footer__description {
+			max-width: 440px;
+		}
+
+		.footer__nav {
+			align-items: flex-start;
+			margin-top: 6px;
+		}
+	}
+
+	@media (max-width: 420px) {
+		.footer__wrapper {
+			padding: 30px 16px 18px;
+		}
+
+		.footer__bottom {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 10px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.footer__brand,
+		.footer__nav a {
+			transition: none;
+		}
+	}
+	</style>
+}

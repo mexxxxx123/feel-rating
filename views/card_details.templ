@@ -1,29 +1,26 @@
 package views
 
-import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
 import "github.com/mexxxxx123/fin_manager_fullstack/views/layout"
+import "github.com/mexxxxx123/fin_manager_fullstack/views/widgets"
 
-templ CardDetails(card components.CardFront) {
+templ CardDetails(card widgets.CardFront) {
 	@CardDetailsStyle()
 	@layout.Layout(layout.LayoutProps{
-		Title:           "Информация о карточке ",
-		MetaDescription: "Информация о карточке ",
+		Title:           card.Title + " — logg",
+		MetaDescription: card.Description,
 	}) {
 		<main>
 			@layout.Header() {
-				<div class="create-card-page">
-					<div class="create-card-page__intro">
-						@components.Title("Создать карточку")
-						@components.SubTitle("Зафиксируй действие, которое хочется оставить в каталоге")
-					</div>
-					<div class="create-card-page__form">
-						@components.Card(card)
-						// @widgets.CreateCardForm()
-					</div>
+				<div class="card-details-page">
+					<nav class="card-details-page__breadcrumb" aria-label="Навигация">
+						<a href="/">← Все карточки</a>
+						<span aria-hidden="true">/</span>
+						<span>{ card.Title }</span>
+					</nav>
+					@widgets.CardDetailsBlock(card)
 				</div>
 			}
 		</main>
-		<script src="/public/js/create-card-image.js?v=2"></script>
 	}
 }
 
@@ -43,8 +40,11 @@ templ CardDetailsStyle() {
 		--max-width: 948px;
 	}
 
-	body {
+	* {
 		box-sizing: border-box;
+	}
+
+	body {
 		margin: 0;
 		background-color: #222;
 		background-image: url("/public/images/абстракция.jpg");
@@ -52,26 +52,46 @@ templ CardDetailsStyle() {
 		background-repeat: no-repeat;
 		background-size: cover;
 		background-attachment: fixed;
-	}
-
-	.create-card-page {
-		box-sizing: border-box;
-		width: min(100%, var(--max-width));
-		min-height: calc(100vh - 57px);
-		margin: 0 auto;
-		padding: 48px 32px 64px;
-		background: rgba(8, 8, 8, 0.94);
 		font-family: var(--font-family);
 	}
 
-	.create-card-page__intro {
-		max-width: 620px;
-		margin-bottom: 28px;
+	.card-details-page {
+		width: min(100%, var(--max-width));
+		margin: 0 auto;
+		padding: 30px 32px 72px;
+		background: rgba(8, 8, 8, 0.96);
+	}
+
+	.card-details-page__breadcrumb {
+		display: flex;
+		align-items: center;
+		min-width: 0;
+		margin-bottom: 20px;
+		gap: 9px;
+		color: #656565;
+		font-family: var(--second-family);
+		font-size: 11px;
+	}
+
+	.card-details-page__breadcrumb a {
+		color: #aaa;
+		text-decoration: none;
+		transition: color 150ms ease;
+	}
+
+	.card-details-page__breadcrumb a:hover {
+		color: var(--color-blue-accent);
+	}
+
+	.card-details-page__breadcrumb span:last-child {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	@media (max-width: 560px) {
-		.create-card-page {
-			padding: 34px 16px 44px;
+		.card-details-page {
+			padding: 22px 14px 44px;
 		}
 	}
 	</style>
