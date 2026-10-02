@@ -2,7 +2,7 @@ package widgets
 
 import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
 
-templ TitleBlock() {
+templ TitleBlock(sortMode string) {
 	@titleBlockStyle()
 	<div class="TitleBlock">
 		<a class="TitleBlock_top_headling">old internet activity catalog</a>
@@ -17,36 +17,41 @@ templ TitleBlock() {
 		<div class="TitleBlock_TopButtonsCards">
 			@components.Button(components.ButtonProps{
 				Text:   "создать карточку",
-				IsHref: false,
-				Href:   "nil"})
+				IsHref: true,
+				Href:   "/createCardPage"})
 			@components.Button(components.ButtonProps{
 				Text:   "случайная карточка",
-				IsHref: false,
-				Href:   "nil"})
+				IsHref: true,
+				Href:   "/card/random"})
 		</div>
 		<div class="TitleBlock_ChoiseCardsBlock">
-			<div class="TitleBlock_BottomButtonsCards">
-				@components.Button(components.ButtonProps{
-					Text:   "новые",
-					IsHref: false,
-					Href:   "nil"})
-				@components.Button(components.ButtonProps{
-					Text:   "популярные",
-					IsHref: false,
-					Href:   "nil"})
-				@components.Button(components.ButtonProps{
-					Text:   "странные",
-					IsHref: false,
-					Href:   "nil"})
-			</div>
-			<a class="TitleBlock_sorting">sort: rating / new / strange</a>
+			<details class="TitleBlock_sorting">
+				<summary>
+					Сортировать как: <span>{ sortModeInFrontText(sortMode) }</span>
+				</summary>
+				<nav class="TitleBlock_sortMenu" aria-label="Сортировка карточек">
+					<a href="/?sort=newest">сначала новые</a>
+					<a href="/?sort=oldest">сначала старые</a>
+					<a href="/?sort=title">по названию А–Я</a>
+				</nav>
+			</details>
 		</div>
 	</div>
 }
 
+func sortModeInFrontText(sortMode string) string {
+	switch sortMode {
+	case "title":
+		return "по названию (А-Я)"
+	case "oldest":
+		return "сначала старый"
+	default:
+		return "сначала новый"
+	}
+}
+
 templ titleBlockStyle() {
 	<style>
-
 	 .TitleBloackMainHeader{
 		color: var(--color-white);
 		 font-family: var(--third-family);
@@ -56,20 +61,68 @@ templ titleBlockStyle() {
 		margin-bottom: 11px;
 	 }
 
-    .TitleBlock_sorting{
+	.TitleBlock_sorting {
+		position: relative;
+		margin-left: auto;
 		font-family: var(--font-family);
 		font-weight: 500;
-		font-size: 11px;
+		font-size: 12px;
 		line-height: 127%;
 		color: var(--color-blue-accent);
-    }
+	}
+
+	.TitleBlock_sorting summary {
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.TitleBlock_sorting summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.TitleBlock_sorting summary::after {
+		margin-left: 6px;
+		content: "▾";
+	}
+
+	.TitleBlock_sorting[open] summary::after {
+		content: "▴";
+	}
+
+	.TitleBlock_sorting summary span {
+		color: var(--color-light-grey);
+	}
+
+	.TitleBlock_sortMenu {
+		position: absolute;
+		z-index: 10;
+		top: calc(100% + 8px);
+		right: 0;
+		display: flex;
+		width: 165px;
+		padding: 5px;
+		border: 1px solid var(--color-border-gray);
+		background: var(--color-background-black2);
+		flex-direction: column;
+	}
+
+	.TitleBlock_sortMenu a {
+		padding: 8px 9px;
+		color: var(--color-light-grey);
+		text-decoration: none;
+	}
+
+	.TitleBlock_sortMenu a:hover {
+		background: var(--color-search-gray);
+		color: var(--color-white);
+	}
 
 	.TitleBlock_TopButtonsCards{
 		display: flex;
 		flex-direction: row;
 		gap:31px ;
 		margin-top: 12px;
-		margin-bottom: 42px;
+		margin-bottom: 24px;
 	}
 
 	.TitleBlock_BottomButtonsCards{

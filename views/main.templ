@@ -4,7 +4,7 @@ import "github.com/mexxxxx123/fin_manager_fullstack/views/layout"
 import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
 import "github.com/mexxxxx123/fin_manager_fullstack/views/widgets"
 
-templ Main(cards []components.CardFront) {
+templ Main(cards []components.CardFront, sortMode string) {
 	@MainStyle()
 	@layout.Layout(layout.LayoutProps{
 		Title:           "Найди работу мечты",
@@ -14,7 +14,7 @@ templ Main(cards []components.CardFront) {
 			@layout.Header()
 			<div class="main_wrapper">
 				@components.Banner()
-				@widgets.TitleBlock()
+				@widgets.TitleBlock(sortMode)
 				@widgets.CoreBlock(cards)
 			</div>
 		</main>
@@ -50,7 +50,11 @@ templ MainStyle() {
 		font-family: var(--font-family);
 		font-size: 12px;
 		line-height: 117%;
-        background-image: url("/public/images/абстракция.jpg") ;
+		background-image: url("/public/images/абстракция.jpg") ;
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: cover;
+		background-attachment: fixed;
 	}
 
 	</style>

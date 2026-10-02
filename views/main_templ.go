@@ -12,7 +12,7 @@ import "github.com/mexxxxx123/fin_manager_fullstack/views/layout"
 import "github.com/mexxxxx123/fin_manager_fullstack/views/components"
 import "github.com/mexxxxx123/fin_manager_fullstack/views/widgets"
 
-func Main(cards []components.CardFront) templ.Component {
+func Main(cards []components.CardFront, sortMode string) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -65,7 +65,7 @@ func Main(cards []components.CardFront) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = widgets.TitleBlock().Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = widgets.TitleBlock(sortMode).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -111,7 +111,7 @@ func MainStyle() templ.Component {
 			templ_7745c5c3_Var3 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<style>\n\n\t:root{\n    \t --font-family: \"Fira Sans\", sans-serif;\n\t\t --color-blue-accent: #11b8dc;\n\t\t --color-dark-grey: #9b9b9b;\n\t\t --color-light-grey: #d0d0d0;\n\t\t --color-background-black: #050505;\n\t\t --color-background-black2: #111;\n\t\t --color-white: #e8e8e8;\n\t\t --color-search-gray: #303030;\n\t\t --color-border-gray: #3c3c3c;\n\t\t --second-family: \"Rubik\", sans-serif;\n\t\t --max-width: 948px;\n\t}\n\n\t.main_wrapper{\n\t\tmax-width: var(--max-width);\n\t\tmargin: auto;\n\t\tbackground: var(--color-background-black);\n\t}\n\n\tbody{\n\t\tbox-sizing: border-box;\n\t\tmargin: 0;\n\t\tfont-family: var(--font-family);\n\t\tfont-size: 12px;\n\t\tline-height: 117%;\n        background-image: url(\"/public/images/абстракция.jpg\") ;\n\t}\n\n\t</style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<style>\n\n\t:root{\n    \t --font-family: \"Fira Sans\", sans-serif;\n\t\t --color-blue-accent: #11b8dc;\n\t\t --color-dark-grey: #9b9b9b;\n\t\t --color-light-grey: #d0d0d0;\n\t\t --color-background-black: #050505;\n\t\t --color-background-black2: #111;\n\t\t --color-white: #e8e8e8;\n\t\t --color-search-gray: #303030;\n\t\t --color-border-gray: #3c3c3c;\n\t\t --second-family: \"Rubik\", sans-serif;\n\t\t --max-width: 948px;\n\t}\n\n\t.main_wrapper{\n\t\tmax-width: var(--max-width);\n\t\tmargin: auto;\n\t\tbackground: var(--color-background-black);\n\t}\n\n\tbody{\n\t\tbox-sizing: border-box;\n\t\tmargin: 0;\n\t\tfont-family: var(--font-family);\n\t\tfont-size: 12px;\n\t\tline-height: 117%;\n\t\tbackground-image: url(\"/public/images/абстракция.jpg\") ;\n\t\tbackground-position: center;\n\t\tbackground-repeat: no-repeat;\n\t\tbackground-size: cover;\n\t\tbackground-attachment: fixed;\n\t}\n\n\t</style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

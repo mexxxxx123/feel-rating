@@ -56,8 +56,8 @@ func parseTags(tagsString string) []Tag {
 	return tags
 }
 
-func (s *CardService) GetAllCards() ([]Card, error) {
-	return s.Repository.GetAllCards()
+func (s *CardService) GetAllCards(sortMode SortMode) ([]Card, error) {
+	return s.Repository.GetAllCards(sortMode)
 }
 
 func (s *CardService) GetCardByID(id string) (*Card, error) {
@@ -70,4 +70,8 @@ func (s *CardService) GetCardByID(id string) (*Card, error) {
 	}
 
 	return s.Repository.GetCardByID(cardID)
+}
+
+func (s *CardService) GetRandomCard() (*Card, error) {
+	return s.Repository.GetRandomCard()
 }

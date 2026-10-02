@@ -5,6 +5,7 @@ type CardInput struct {
 	Title       string
 	Description string
 	Tags        string
+	Rating      string
 }
 
 type CardCreateParams struct {
@@ -13,4 +14,5 @@ type CardCreateParams struct {
 	Title       string
 	Description string
 	Tags        string
+	Rating      int16
 }

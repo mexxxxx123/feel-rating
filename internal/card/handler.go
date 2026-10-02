@@ -2,9 +2,11 @@ package card
 
 import (
 	"errors"
+	"fmt"
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
 
 	"github.com/a-h/templ"
 	"github.com/gobuffalo/validate"
@@ -14,6 +16,7 @@ import (
 	"github.com/mexxxxx123/fin_manager_fullstack/pkg/tadapter"
 	"github.com/mexxxxx123/fin_manager_fullstack/views"
 	"github.com/mexxxxx123/fin_manager_fullstack/views/components"
+	"github.com/mexxxxx123/fin_manager_fullstack/views/widgets"
 	"github.com/rs/zerolog"
 )
 
@@ -46,6 +49,15 @@ func (h *CardHandler) CreatePage(c *fiber.Ctx) error {
 
 func (h *CardHandler) CardDetails(c *fiber.Ctx) error {
 	id := c.Params("id")
+	if id == "random" {
+		card, err := h.Service.GetRandomCard()
+		if err != nil {
+			h.Logger.Error().Err(err).Msg("Error retrieving random card")
+			component := components.Notification("Ошибка при получении случайной карточки", components.NotificationFail)
+			return tadapter.Render(c, component, http.StatusInternalServerError)
+		}
+		return c.Redirect("/card/"+fmt.Sprint(card.ID), http.StatusSeeOther)
+	}
 	card, err := h.Service.GetCardByID(id)
 	if err != nil {
 		h.Logger.Error().Err(err).Msgf("Error retrieving card with ID %s", id)
@@ -53,13 +65,19 @@ func (h *CardHandler) CardDetails(c *fiber.Ctx) error {
 		return tadapter.Render(c, component, http.StatusNotFound)
 	}
 
-	component := views.CardDetails(components.CardFront{
+	tags := make([]string, 0, len(card.Tags))
+	for _, tag := range card.Tags {
+		tags = append(tags, tag.Name)
+	}
+
+	component := views.CardDetails(widgets.CardFront{
 		ID:          card.ID,
 		ImageUrl:    card.ImageURL,
 		Title:       card.Title,
 		Description: card.Description,
-		// AuthorName:  card.Author.Email,
-		// Tags:        card.Tags,
+		AuthorEmail: card.Author.Email,
+		Tags:        tags,
+		CreatedAt:   card.CreatedAt.Format("02.01.2006"),
 	})
 	return tadapter.Render(c, component, http.StatusOK)
 }
@@ -102,12 +120,22 @@ func (h *CardHandler) Create(c *fiber.Ctx) error {
 		return tadapter.Render(c, component, http.StatusInternalServerError)
 	}
 
+	if err != nil {
+		h.Logger.Error().Err(err).Msg("Failed to convert string Rating into int16")
+		component = components.Notification("Неправильный рейтинг", components.NotificationFail)
+		return tadapter.Render(c, component, http.StatusInternalServerError)
+	}
+
+	rating, err := strconv.ParseInt(s, 10, 16)
+
+	//Создаем карточку
 	_, err = h.Service.createCard(CardCreateParams{
 		AuthorID:    userID,
 		ImageURL:    ImagePath,
 		Title:       form.Title,
 		Description: form.Description,
 		Tags:        form.Tags,
+		Rating:      int16(rating),
 	})
 	if err != nil {
 		h.Logger.Error().Err(err).Msg("Failed to create card")
@@ -115,15 +143,6 @@ func (h *CardHandler) Create(c *fiber.Ctx) error {
 		return tadapter.Render(c, component, http.StatusInternalServerError)
 	}
 
-	// c.Response().Header.Add("Hx-Redirect", "/")
-	// return c.Redirect("/", http.StatusOK)
-	// -----
-	// if c.Get("HX-Request") == "true" {
-	// 	c.Set("HX-Redirect", "/")
-	// 	return c.SendStatus(http.StatusOK)
-	// }
-
-	// return c.Redirect("/", http.StatusSeeOther)
 	c.Set("HX-Redirect", "/")
 	return c.SendStatus(http.StatusOK)
 
@@ -159,7 +178,10 @@ func GetFormAndValidate(c *fiber.Ctx) (CardInput, *validate.Errors) {
 		Title:       c.FormValue("CardTitle"),
 		Description: c.FormValue("CardDescription"),
 		Tags:        c.FormValue("CardTags"),
+		Rating:      c.FormValue("CardRating"),
 	}
+
+	rating, _ := strconv.Atoi(form.Rating)
 
 	errors := validate.Validate(
 		&validators.StringIsPresent{
@@ -176,6 +198,25 @@ func GetFormAndValidate(c *fiber.Ctx) (CardInput, *validate.Errors) {
 			Name:    "Tags",
 			Field:   form.Tags,
 			Message: "Не заданы теги",
+		},
+		&validators.IntIsPresent{
+			Name:    "Rating",
+			Field:   rating,
+			Message: "Рейтинг должен быть числом",
+		},
+		&validators.IntIsGreaterThan{
+			Name:     "Rating",
+			Field:    rating,
+			Compared: -1, // Чтобы включить 0, сравниваем с -1
+			Message:  "Рейтинг не может быть меньше 0",
+		},
+
+		// Проверяем, что рейтинг меньше или равен 100
+		&validators.IntIsLessThan{
+			Name:     "Rating",
+			Field:    rating,
+			Compared: 101, // Чтобы включить 100, сравниваем с 101
+			Message:  "Рейтинг не может быть больше 100",
 		},
 	)
 	return form, errors

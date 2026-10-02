@@ -2,6 +2,8 @@ package auth
 
 import (
 	"net/http"
+	"net/url"
+	"strings"
 
 	"github.com/a-h/templ"
 	"github.com/gobuffalo/validate"
@@ -189,11 +191,29 @@ func (h *AuthHandler) Logout(c *fiber.Ctx) error {
 
 }
 
+// func safeNext(next string) string {
+// 	switch next {
+// 	case "/createCardPage":
+// 		return next
+// 	default:
+// 		return "/"
+// 	}
+// }
+
 func safeNext(next string) string {
-	switch next {
-	case "/createCardPage":
-		return next
-	default:
+	u, err := url.ParseRequestURI(next)
+	if err != nil {
 		return "/"
 	}
+
+	// Разрешаем только абсолютный путь внутри нашего сайта.
+	// Блокируем https://evil.com и //evil.com.
+	if !strings.HasPrefix(u.Path, "/") ||
+		strings.HasPrefix(u.Path, "//") ||
+		u.Scheme != "" ||
+		u.Host != "" {
+		return "/"
+	}
+
+	return u.RequestURI()
 }

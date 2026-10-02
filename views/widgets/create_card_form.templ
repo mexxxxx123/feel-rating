@@ -35,7 +35,7 @@ templ CreateCardForm() {
 					<div class="CardImageDropzone_placeholder">
 						<span class="CardImageDropzone_mark" aria-hidden="true">+</span>
 						<strong>Добавить изображение</strong>
-						<span>Нажмите, перетащите или вставьте</span>
+						<span>Выберите или вставьте</span>
 						<small>JPEG, PNG или WebP</small>
 					</div>
 					<img
@@ -63,6 +63,14 @@ templ CreateCardForm() {
 				@components.Input(components.InputData{
 					Name:        "CardTags",
 					Placeholder: "книга, ночь, одиночество",
+					Type:        "text",
+				})
+			</div>
+			<div class="">
+				<label>Оценка</label>
+				@components.Input(components.InputData{
+					Name:        "CardRating",
+					Placeholder: "0-10",
 					Type:        "text",
 				})
 			</div>

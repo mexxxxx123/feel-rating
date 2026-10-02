@@ -5,29 +5,31 @@ import "fmt"
 templ Card(card CardFront) {
 	@CardStyle()
 	<div class="card">
-		<div class="card_picture">
-			<img
-				class="card_picture-image"
-				src={ card.ImageUrl }
-				alt={ card.Title }
-				loading="lazy"
-			/>
-		</div>
-		<div class="card_body">
-			<div class="card_header">{ card.Title }</div>
-			<div class="card_author">by { card.AuthorEmail }</div>
-			<div class="card_tags">
-				for index, tag := range card.Tags {
-					if index > 0 {
-						<span class="card_tag-separator">/ </span>
-					}
-					<span>{ tag }</span>
-				}
+		<a href={ CreatePathForCard(card.ID) } class="card_link">
+			<div class="card_picture">
+				<img
+					class="card_picture-image"
+					src={ card.ImageUrl }
+					alt={ card.Title }
+					loading="lazy"
+				/>
 			</div>
-			<div class="card_describe">{ card.Description }</div>
-			<div class="card_underline"></div>
-			<a href={ CreatePathForCard(card.ID) } class="card_similar">открыть</a>
-		</div>
+			<div class="card_body">
+				<div class="card_header">{ card.Title }</div>
+				<div class="card_author">by { card.AuthorEmail }</div>
+				<div class="card_tags">
+					for index, tag := range card.Tags {
+						if index > 0 {
+							<span class="card_tag-separator">/ </span>
+						}
+						<span>{ tag }</span>
+					}
+				</div>
+				<div class="card_describe">{ card.Description }</div>
+				<div class="card_underline"></div>
+				<a href={ CreatePathForCard(card.ID) } class="card_similar">открыть</a>
+			</div>
+		</a>
 	</div>
 }
 
@@ -58,6 +60,13 @@ templ CardStyle() {
 	background: #151515;
 	transform: translateY(-2px);
 }
+
+.card_link{
+	text-decoration: none;
+	color: var(--color-white);
+}
+
+
 
 .card_rating{
     margin-top: 10px;
@@ -146,6 +155,7 @@ font-weight: 500;
 font-size: 11px;
 line-height: 127%;
 color: var(--color-blue-accent);
+text-decoration: none;
 }
 
 @media (prefers-reduced-motion: reduce){

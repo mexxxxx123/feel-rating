@@ -27,13 +27,20 @@ func (repo *CardRepository) create(card *Card) (*Card, error) {
 	return card, nil
 }
 
-func (repo *CardRepository) GetAllCards() ([]Card, error) {
+func (repo *CardRepository) GetAllCards(sortMode SortMode) ([]Card, error) {
 	var cards []Card
+	order := "created_at DESC , id DESC"
+	switch sortMode {
+	case SortOldest:
+		order = "created_at ASC , id ASC"
+	case SortTitle:
+		order = "LOWER(Title), id DESC"
+	}
 
 	result := repo.Database.
 		Preload("Author").
 		Preload("Tags").
-		Order("created_at DESC").
+		Order(order).
 		Find(&cards)
 
 	if result.Error != nil {
@@ -53,6 +60,23 @@ func (repo *CardRepository) GetCardByID(id uint) (*Card, error) {
 
 	if result.Error != nil {
 		repo.Logger.Error().Err(result.Error).Msgf("Error retrieving card with ID %d in repo", id)
+		return nil, result.Error
+	}
+	return &card, nil
+}
+
+func (repo *CardRepository) GetRandomCard() (*Card, error) {
+	var card Card
+
+	result := repo.Database.
+		Preload("Author").
+		Preload("Tags").
+		Order("RANDOM()").
+		Limit(1).
+		Find(&card)
+
+	if result.Error != nil {
+		repo.Logger.Error().Err(result.Error).Msg("Error retrieving random card in repo")
 		return nil, result.Error
 	}
 	return &card, nil

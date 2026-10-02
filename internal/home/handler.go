@@ -26,7 +26,8 @@ func NewHomeHandler(deps HomeHandlerDeps) *HomeHandler {
 }
 
 func (h *HomeHandler) Home(c *fiber.Ctx) error {
-	cards, err := h.Service.GetAllCards()
+	sortMode := card.ParseSortMode(c.Query("sort"))
+	cards, err := h.Service.GetAllCards(sortMode)
 	if err != nil {
 		h.Logger.Error().Err(err).Msg("Error retrieving cards in home handler")
 		return err
@@ -58,7 +59,7 @@ func (h *HomeHandler) Home(c *fiber.Ctx) error {
 	}
 
 	// Рендерим компонент с использованием tadapter
-	component := views.Main(cardsFront)
+	component := views.Main(cardsFront, string(sortMode))
 	c.Set("Content-Type", "text/html")
 	return component.Render(c.Context(), c.Response().BodyWriter())
 }

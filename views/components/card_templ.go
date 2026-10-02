@@ -35,114 +35,127 @@ func Card(card CardFront) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"card\"><div class=\"card_picture\"><img class=\"card_picture-image\" src=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"card\"><a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var2 string
-		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.ResolveAttributeValue(card.ImageUrl)
+		var templ_7745c5c3_Var2 templ.SafeURL
+		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinURLErrs(CreatePathForCard(card.ID))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 11, Col: 23}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 8, Col: 38}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "\" alt=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "\" class=\"card_link\"><div class=\"card_picture\"><img class=\"card_picture-image\" src=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var3 string
-		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.ResolveAttributeValue(card.Title)
+		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.ResolveAttributeValue(card.ImageUrl)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 12, Col: 20}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 12, Col: 24}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "\" loading=\"lazy\"></div><div class=\"card_body\"><div class=\"card_header\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "\" alt=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var4 string
-		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(card.Title)
+		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.ResolveAttributeValue(card.Title)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 17, Col: 40}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 13, Col: 21}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</div><div class=\"card_author\">by ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" loading=\"lazy\"></div><div class=\"card_body\"><div class=\"card_header\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var5 string
-		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(card.AuthorEmail)
+		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(card.Title)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 18, Col: 49}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 18, Col: 41}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div><div class=\"card_tags\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div><div class=\"card_author\">by ")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var6 string
+		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(card.AuthorEmail)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 19, Col: 50}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</div><div class=\"card_tags\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for index, tag := range card.Tags {
 			if index > 0 {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<span class=\"card_tag-separator\">/ </span>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<span class=\"card_tag-separator\">/ </span>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, " <span>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, " <span>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var6 string
-			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(tag)
+			var templ_7745c5c3_Var7 string
+			templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(tag)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 24, Col: 16}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 25, Col: 17}
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</span>")
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</span>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</div><div class=\"card_describe\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</div><div class=\"card_describe\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var7 string
-		templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(card.Description)
+		var templ_7745c5c3_Var8 string
+		templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(card.Description)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 27, Col: 48}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</div><div class=\"card_underline\"></div><a href=\"")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		var templ_7745c5c3_Var8 templ.SafeURL
-		templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinURLErrs(CreatePathForCard(card.ID))
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 29, Col: 39}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 28, Col: 49}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "\" class=\"card_similar\">открыть</a></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</div><div class=\"card_underline\"></div><a href=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var9 templ.SafeURL
+		templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinURLErrs(CreatePathForCard(card.ID))
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/components/card.templ`, Line: 30, Col: 40}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "\" class=\"card_similar\">открыть</a></div></a></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -179,12 +192,12 @@ func CardStyle() templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var9 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var9 == nil {
-			templ_7745c5c3_Var9 = templ.NopComponent
+		templ_7745c5c3_Var10 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var10 == nil {
+			templ_7745c5c3_Var10 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<style>\n.card{\n    border: 1px solid var(--color-border-gray);\n    padding:14px ;\n    background: var(--color-background-black2);\n\ttransition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;\n}\n\n.card:hover{\n\tborder-color: #5d5d5d;\n\tbackground: #151515;\n\ttransform: translateY(-2px);\n}\n\n.card_rating{\n    margin-top: 10px;\n    margin-left: 10px;\n\tfont-weight: 700;\n\tfont-size: 18px;\n\tline-height: 100%;\n\ttext-align: center;\n\tpadding: 8px 12px;\n\tcolor: var(--color-white) ;\n\tbackground: #111;\n\tborder: 1px solid #3c3c3c;\n  \twhite-space: nowrap;\n    display:inline-block;\n}\n  .card_picture {\n      height: 146px;\n      margin-top: -14px;\n      margin-right: -14px;\n      margin-left: -14px;\n      overflow: hidden;\n      background-color: #222;\n  }\n\n  .card_picture-image {\n      display: block;\n      width: 100%;\n      height: 100%;\n      object-fit: cover;\n  }\n.card_body{\n    display: flex;\n    flex-direction: column;\n}\n\n\n.card_header{\nfont-family: var(--font-family);\nfont-weight: 700;\nfont-size: 15px;\nline-height: 120%;\ncolor: var(--color-white);\nmargin-top: 14px;\nmargin-bottom: 3px;\n}\n\n\n.card_author{\nfont-family: var(--font-family);\nfont-weight: 500;\nfont-size: 12px;\nline-height: 125%;\ncolor: var(--color-blue-accent);\nmargin-bottom: 3px;\n}\n\n.card_tags{\nfont-family: var(--second-family);\nfont-weight: 400;\nfont-size: 11px;\nline-height: 136%;\ncolor: var(--color-dark-grey);\nmargin-bottom:13px ;\n}\n\n.card_describe{\nfont-family: var(--font-family);\nfont-weight: 400;\nfont-size: 11px;\nline-height: 136%;\ncolor: var(--color-light-grey);\nmargin-bottom:22px ;\n}\n\n.card_underline{\nborder: 1px solid #303030;\nwidth: 182px;\nheight: 0px;\nmargin-bottom: 10px;\n}\n\n\n.card_similar{\nfont-family: var(--font-family);\nfont-weight: 500;\nfont-size: 11px;\nline-height: 127%;\ncolor: var(--color-blue-accent);\n}\n\n@media (prefers-reduced-motion: reduce){\n\t.card{\n\t\ttransition: none;\n\t}\n}\n    </style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<style>\n.card{\n    border: 1px solid var(--color-border-gray);\n    padding:14px ;\n    background: var(--color-background-black2);\n\ttransition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;\n}\n\n.card:hover{\n\tborder-color: #5d5d5d;\n\tbackground: #151515;\n\ttransform: translateY(-2px);\n}\n\n.card_link{\n\ttext-decoration: none;\n\tcolor: var(--color-white);\n}\n\n\n\n.card_rating{\n    margin-top: 10px;\n    margin-left: 10px;\n\tfont-weight: 700;\n\tfont-size: 18px;\n\tline-height: 100%;\n\ttext-align: center;\n\tpadding: 8px 12px;\n\tcolor: var(--color-white) ;\n\tbackground: #111;\n\tborder: 1px solid #3c3c3c;\n  \twhite-space: nowrap;\n    display:inline-block;\n}\n  .card_picture {\n      height: 146px;\n      margin-top: -14px;\n      margin-right: -14px;\n      margin-left: -14px;\n      overflow: hidden;\n      background-color: #222;\n  }\n\n  .card_picture-image {\n      display: block;\n      width: 100%;\n      height: 100%;\n      object-fit: cover;\n  }\n.card_body{\n    display: flex;\n    flex-direction: column;\n}\n\n\n.card_header{\nfont-family: var(--font-family);\nfont-weight: 700;\nfont-size: 15px;\nline-height: 120%;\ncolor: var(--color-white);\nmargin-top: 14px;\nmargin-bottom: 3px;\n}\n\n\n.card_author{\nfont-family: var(--font-family);\nfont-weight: 500;\nfont-size: 12px;\nline-height: 125%;\ncolor: var(--color-blue-accent);\nmargin-bottom: 3px;\n}\n\n.card_tags{\nfont-family: var(--second-family);\nfont-weight: 400;\nfont-size: 11px;\nline-height: 136%;\ncolor: var(--color-dark-grey);\nmargin-bottom:13px ;\n}\n\n.card_describe{\nfont-family: var(--font-family);\nfont-weight: 400;\nfont-size: 11px;\nline-height: 136%;\ncolor: var(--color-light-grey);\nmargin-bottom:22px ;\n}\n\n.card_underline{\nborder: 1px solid #303030;\nwidth: 182px;\nheight: 0px;\nmargin-bottom: 10px;\n}\n\n\n.card_similar{\nfont-family: var(--font-family);\nfont-weight: 500;\nfont-size: 11px;\nline-height: 127%;\ncolor: var(--color-blue-accent);\ntext-decoration: none;\n}\n\n@media (prefers-reduced-motion: reduce){\n\t.card{\n\t\ttransition: none;\n\t}\n}\n    </style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
