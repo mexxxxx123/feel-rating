@@ -29,6 +29,11 @@ func (s *CardService) createCard(deps CardCreateParams) (*Card, error) {
 		Title:       deps.Title,
 		Description: deps.Description,
 		Tags:        tags,
+		Ratings: []Rating{{
+			UserID: deps.AuthorID,
+			Value:  deps.Rating,
+		},
+		},
 	}
 
 	s.Logger.Info().Msg("Card created successfully in service , pass to repo")

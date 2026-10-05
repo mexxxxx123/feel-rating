@@ -13,5 +13,6 @@ type Card struct {
 	Description string
 	ImageURL    string
 
-	Tags []Tag `gorm:"many2many:card_tags;"`
+	Ratings []Rating `gorm:"foreignKey:CardID"`
+	Tags    []Tag    `gorm:"many2many:card_tags;"`
 }

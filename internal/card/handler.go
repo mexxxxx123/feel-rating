@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 
 	"github.com/a-h/templ"
 	"github.com/gobuffalo/validate"
@@ -100,6 +101,15 @@ func (h *CardHandler) Create(c *fiber.Ctx) error {
 		return tadapter.Render(c, component, http.StatusBadRequest)
 	}
 
+	rating, err := parseRating(form.Rating)
+	if err != nil {
+		component = components.Notification(
+			"Оценка должна быть целым числом от 1 до 100",
+			components.NotificationFail,
+		)
+		return tadapter.Render(c, component, http.StatusBadRequest)
+	}
+
 	// Сохраняем изображение карточки на сервере
 	ImagePath, err := h.SaveImage(c)
 	if err != nil {
@@ -120,14 +130,6 @@ func (h *CardHandler) Create(c *fiber.Ctx) error {
 		return tadapter.Render(c, component, http.StatusInternalServerError)
 	}
 
-	if err != nil {
-		h.Logger.Error().Err(err).Msg("Failed to convert string Rating into int16")
-		component = components.Notification("Неправильный рейтинг", components.NotificationFail)
-		return tadapter.Render(c, component, http.StatusInternalServerError)
-	}
-
-	rating, err := strconv.ParseInt(s, 10, 16)
-
 	//Создаем карточку
 	_, err = h.Service.createCard(CardCreateParams{
 		AuthorID:    userID,
@@ -135,7 +137,7 @@ func (h *CardHandler) Create(c *fiber.Ctx) error {
 		Title:       form.Title,
 		Description: form.Description,
 		Tags:        form.Tags,
-		Rating:      int16(rating),
+		Rating:      rating,
 	})
 	if err != nil {
 		h.Logger.Error().Err(err).Msg("Failed to create card")
@@ -181,8 +183,6 @@ func GetFormAndValidate(c *fiber.Ctx) (CardInput, *validate.Errors) {
 		Rating:      c.FormValue("CardRating"),
 	}
 
-	rating, _ := strconv.Atoi(form.Rating)
-
 	errors := validate.Validate(
 		&validators.StringIsPresent{
 			Name:    "Title",
@@ -199,25 +199,27 @@ func GetFormAndValidate(c *fiber.Ctx) (CardInput, *validate.Errors) {
 			Field:   form.Tags,
 			Message: "Не заданы теги",
 		},
-		&validators.IntIsPresent{
+		&validators.StringIsPresent{
 			Name:    "Rating",
-			Field:   rating,
+			Field:   form.Rating,
 			Message: "Рейтинг должен быть числом",
-		},
-		&validators.IntIsGreaterThan{
-			Name:     "Rating",
-			Field:    rating,
-			Compared: -1, // Чтобы включить 0, сравниваем с -1
-			Message:  "Рейтинг не может быть меньше 0",
-		},
-
-		// Проверяем, что рейтинг меньше или равен 100
-		&validators.IntIsLessThan{
-			Name:     "Rating",
-			Field:    rating,
-			Compared: 101, // Чтобы включить 100, сравниваем с 101
-			Message:  "Рейтинг не может быть больше 100",
 		},
 	)
 	return form, errors
+}
+
+var errInvalidRating = errors.New("invalid rating")
+
+func parseRating(raw string) (int16, error) {
+	value, err := strconv.ParseInt(
+		strings.TrimSpace(raw),
+		10,
+		16,
+	)
+
+	if err != nil || value < 1 || value > 100 {
+		return 0, errInvalidRating
+	}
+
+	return int16(value), nil
 }
